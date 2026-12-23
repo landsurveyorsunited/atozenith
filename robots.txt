@@ -3,8 +3,8 @@ Disallow: /src/
 Disallow: /output/
 Allow: /
 
-# Sitemap location (subdomain)
-Sitemap: https://landsurveyors.on.websim.com/sitemap.xml
+# Sitemap location
+Sitemap: https://www.atozenith.co/sitemap.xml
 
 # Crawl-delay can be adjusted per server capacity (optional)
 # Crawl-delay: 10

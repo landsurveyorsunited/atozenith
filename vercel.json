@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "npx --yes esbuild@0.24.2 $(find js -name '*.jsx') --outdir=js --outbase=js --out-extension:.js=.jsx --allow-overwrite --loader:.jsx=jsx --jsx=automatic --format=esm",
+  "outputDirectory": ".",
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://landsurveyors.on.websim.com/api/:path*" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)\\.jsx",
+      "headers": [{ "key": "Content-Type", "value": "text/javascript; charset=utf-8" }]
+    }
+  ]
+}

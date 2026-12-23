@@ -1,0 +1,6 @@
+server.js
+tmp/
+.memory/
+.websim.json
+.websim-manifest.json
+CONFIG.md

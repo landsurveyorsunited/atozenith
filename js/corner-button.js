@@ -174,9 +174,13 @@ function layoutBadge() {
     if (badgeEl.getAttribute('offset-bottom') !== offset) badgeEl.setAttribute('offset-bottom', offset);
 }
 
+// Passport sign-in only works on websim; on other hosts (www.atozenith.co) skip the badge.
+const PASSPORT_HOST = /(^|\.)websim\.(com|ai)$/.test(location.hostname)
+    || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+
 async function sync() {
     scheduled = 0;
-    const wantsBadge = config.mode === 'passport' || isCallbackPage();
+    const wantsBadge = PASSPORT_HOST && (config.mode === 'passport' || isCallbackPage());
     const passportOk = wantsBadge ? await ensurePassport() : false;
     // Passport needs the SDK; until it loads, keep the Websim button.
     const mode = config.mode === 'passport' && !passportOk ? 'websim' : config.mode;
