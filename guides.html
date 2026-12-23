@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>A to Zenith | Guides</title>
+    <meta name="description" content="Technical guides for land surveyors: OPUS static GNSS processing, GLO/PLSS retracement evidence, and GCP placement for drone photogrammetry.">
+    <link rel="canonical" href="https://landsurveyors.on.websim.com/guides.html">
+    <meta name="theme-color" content="#000000">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/tailwind.css">
+    <script src="https://howard.on.websim.com/walkthrough-bridge.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <div class="relative h-[40vh] w-full overflow-hidden flex items-end">
+        <div class="absolute inset-0">
+            <img src="bg_orbital.png" class="w-full h-full object-cover opacity-60" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+        </div>
+        <div class="relative z-10 p-8 max-w-7xl mx-auto w-full mb-8">
+             <h1 class="text-3xl md:text-5xl font-mono font-bold text-white mb-2">Technical <span class="text-tech-blue">Guides</span></h1>
+             <p class="text-gray-300 font-mono text-sm max-w-xl">Deep dives into specific workflows and equipment.</p>
+        </div>
+    </div>
+
+    <main class="flex-grow p-6 md:p-12 fade-in max-w-7xl mx-auto w-full pb-32">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <article class="bg-gray-900/40 border border-gray-800 p-6 rounded hover:bg-gray-900/60 transition-colors">
+                <div class="text-xs font-mono text-tech-blue mb-2">GNSS WORKFLOW</div>
+                <h3 class="text-xl font-bold mb-2">Static Baseline Processing</h3>
+                <p class="text-sm text-gray-400 mb-4">How to submit data to OPUS and interpret the extended report results for accuracy verification.</p>
+                <a href="/guides/opus-static.html" class="text-xs uppercase font-mono border-b border-tech-blue pb-1 hover:text-tech-blue">Read Guide</a>
+            </article>
+
+            <article class="bg-gray-900/40 border border-gray-800 p-6 rounded hover:bg-gray-900/60 transition-colors">
+                <div class="text-xs font-mono text-tech-blue mb-2">LEGAL</div>
+                <h3 class="text-xl font-bold mb-2">Boundary Evidence Analysis</h3>
+                <p class="text-sm text-gray-400 mb-4">Evaluating conflicting evidence when retracing original GLO surveys in the western states.</p>
+                <a href="/guides/glo-retracement.html" class="text-xs uppercase font-mono border-b border-tech-blue pb-1 hover:text-tech-blue">Read Guide</a>
+            </article>
+
+            <article class="bg-gray-900/40 border border-gray-800 p-6 rounded hover:bg-gray-900/60 transition-colors">
+                <div class="text-xs font-mono text-tech-blue mb-2">DRONE SURVEY</div>
+                <h3 class="text-xl font-bold mb-2">GCP Placement Strategy</h3>
+                <p class="text-sm text-gray-400 mb-4">Optimal distribution of Ground Control Points for photogrammetry projects over 50 acres.</p>
+                <a href="/guides/gcp-placement.html" class="text-xs uppercase font-mono border-b border-tech-blue pb-1 hover:text-tech-blue">Read Guide</a>
+            </article>
+        </div>
+    </main>
+
+    <!-- Bottom Nav -->
+    <div class="fixed bottom-0 left-0 w-full z-50 bg-black/90 backdrop-blur-lg border-t border-gray-800">
+        <!-- Sub Nav -->
+        <div class="flex justify-center gap-4 md:gap-8 py-2 border-b border-gray-800/50 bg-gray-900/50 overflow-x-auto">
+            <a href="/onboarding.html" class="font-mono text-[10px] uppercase tracking-wider text-gray-400 hover:text-white whitespace-nowrap px-2">Onboarding</a>
+            <a href="/guides.html" class="font-mono text-[10px] uppercase tracking-wider text-white whitespace-nowrap px-2">Guides</a>
+            <a href="/courses.html" class="font-mono text-[10px] uppercase tracking-wider text-gray-400 hover:text-white whitespace-nowrap px-2">Courses</a>
+        </div>
+        <!-- Main Nav -->
+        <div class="flex items-center justify-center gap-6 md:gap-12 py-4">
+            <a href="/" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">A to Zenith</a>
+            <a href="/community.html" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">Community</a>
+            <a href="/education.html" class="font-mono text-xs uppercase tracking-widest text-tech-blue">Education</a>
+            <a href="/surveyors.html" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">Surveyors</a>
+        </div>
+    </div>
+    <script type="module" src="/js/corner-button.js"></script>
+    <script type="module" src="/js/traffic-beacon.js"></script>
+</body>
+</html>

@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>A to Zenith | Dictionary</title>
+    <meta name="description" content="A land surveyor's dictionary: 250 plain-language definitions of surveying, geodesy and GNSS terms from A to Z.">
+    <link rel="canonical" href="https://landsurveyors.on.websim.com/dictionary.html">
+    <meta name="theme-color" content="#000000">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/tailwind.css">
+    <script src="https://howard.on.websim.com/walkthrough-bridge.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col bg-black">
+
+    <!-- Pop Out Sidebar Index -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-black/80 z-[60] sidebar-backdrop backdrop-blur-sm" onclick="toggleSidebar()"></div>
+    <aside id="sidebar" class="fixed top-0 left-0 w-80 h-full bg-[#050508] border-r border-gray-800 z-[70] sidebar flex flex-col shadow-2xl">
+        <div class="p-6 border-b border-gray-800 flex justify-between items-center bg-black/50">
+            <h2 class="font-mono text-xl font-bold text-white tracking-widest">INDEX</h2>
+            <button onclick="toggleSidebar()" class="text-gray-400 hover:text-white">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+        <div class="flex-1 overflow-y-auto p-4 custom-scrollbar">
+            <div class="grid grid-cols-4 gap-3">
+                <!-- Populated by JS -->
+                <div id="sidebar-grid" class="contents"></div>
+            </div>
+            
+            <div class="mt-8 pt-6 border-t border-gray-800/50">
+                <h3 class="font-mono text-xs text-gray-500 uppercase tracking-widest mb-4">Quick Stats</h3>
+                <div class="flex justify-between text-sm font-mono text-gray-300 mb-2">
+                    <span>Total Terms</span>
+                    <span id="stat-total" class="text-tech-blue">250</span>
+                </div>
+                <div class="flex justify-between text-sm font-mono text-gray-300">
+                    <span>Active Letter</span>
+                    <span id="stat-current" class="text-tech-gold">-</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Top Navigation -->
+    <header class="fixed top-0 left-0 w-full z-40 bg-black/90 backdrop-blur-md border-b border-gray-800 transition-all duration-300">
+        <div class="flex items-center justify-between p-4 max-w-7xl mx-auto w-full">
+            <div class="flex items-center gap-4">
+                <button onclick="toggleSidebar()" class="p-2 -ml-2 text-gray-400 hover:text-white hover:bg-white/10 rounded transition-colors group">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+                <a href="/" class="text-xl md:text-2xl font-mono font-bold text-white whitespace-nowrap hover:opacity-80 transition-opacity flex items-center gap-2">
+                    <span>A <span class="text-gray-500 text-sm mx-1">TO</span> <span class="text-tech-gold">Z</span></span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-gray-600"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                </a>
+            </div>
+            
+            <!-- Current Section Indicator (Desktop) -->
+            <div class="hidden md:flex items-center gap-2 px-4 py-1 bg-gray-900 rounded-full border border-gray-800">
+                <span class="w-2 h-2 rounded-full bg-tech-blue animate-pulse"></span>
+                <span id="current-letter-display" class="font-mono text-sm font-bold text-white">ALL</span>
+            </div>
+
+            <button onclick="openAddModal()" class="p-2 rounded-full bg-tech-blue/10 text-tech-blue hover:bg-tech-blue hover:text-black transition-colors flex items-center gap-2 px-4">
+                <span class="text-xs font-mono font-bold hidden md:inline">SUGGEST</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow pt-24 pb-20 px-4 md:px-8 max-w-6xl mx-auto w-full overflow-y-auto no-scrollbar" id="main-content">
+        <div class="mb-4 flex flex-col gap-3 border-b border-gray-800 pb-3">
+            <div class="flex items-baseline justify-between">
+                <h2 class="text-2xl md:text-3xl font-mono font-bold text-white">
+                    Land Surveyor Dictionary
+                </h2>
+                <div class="text-[10px] font-mono text-gray-500 uppercase tracking-widest">
+                    Geodetic Dictionary v2.0
+                </div>
+            </div>
+
+            <!-- Search bar -->
+            <div class="flex items-center gap-3">
+                <div class="relative flex-1">
+                    <input
+                        id="search-input"
+                        type="text"
+                        placeholder="Search terms or definitions…"
+                        class="w-full bg-gray-900/80 border border-gray-800 rounded-full px-4 py-2 pl-9 text-sm text-white focus:outline-none focus:border-tech-blue placeholder:text-gray-500"
+                    />
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-xs font-mono">
+                        /
+                    </span>
+                </div>
+                <div class="hidden md:flex items-center gap-2 px-3 py-1 rounded-full bg-gray-900/60 border border-gray-800 text-[10px] font-mono text-gray-400">
+                    <span class="w-2 h-2 rounded-full bg-tech-blue animate-pulse"></span>
+                    <span id="search-meta">A–Z active</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- A–Z index -->
+        <div id="alphabet-index" class="mb-3">
+            <div id="alphabet-index-inner"></div>
+        </div>
+
+        <!-- All letter sections go here -->
+        <div id="sections-container" class="space-y-10 pb-16">
+            <!-- Built-in terms, in the page for search engines and no-JS readers; the script replaces this list on load. -->
+                <section id="section-A" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">A</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Abney%20Level">Abney Level</a></dt><dd class="text-gray-400 text-sm mt-2">A handheld surveying instrument used to measure vertical angles and slopes.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Absolute%20Positioning">Absolute Positioning</a></dt><dd class="text-gray-400 text-sm mt-2">Positioning mode where a position is determined with respect to a geocentric coordinate system, typically using a single GNSS receiver.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Access%20Easement">Access Easement</a></dt><dd class="text-gray-400 text-sm mt-2">An easement granted for ingress and egress across another parcel.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Accuracy">Accuracy</a></dt><dd class="text-gray-400 text-sm mt-2">The closeness of a measurement to the true value.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Acre">Acre</a></dt><dd class="text-gray-400 text-sm mt-2">A unit of land area equal to 43,560 square feet.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Adjustment">Adjustment</a></dt><dd class="text-gray-400 text-sm mt-2">The process of distributing errors in a survey network to satisfy geometric conditions, often using Least Squares.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Adjustment%20Loop">Adjustment Loop</a></dt><dd class="text-gray-400 text-sm mt-2">A closed figure of observations used to test and distribute survey misclosure.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Aerial%20Photogrammetry">Aerial Photogrammetry</a></dt><dd class="text-gray-400 text-sm mt-2">The science of making measurements from photographs, especially for recovering exact positions of surface points.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Alidade">Alidade</a></dt><dd class="text-gray-400 text-sm mt-2">A sighting device or pointer for determining directions or measuring angles on a plane table.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Alignment">Alignment</a></dt><dd class="text-gray-400 text-sm mt-2">The horizontal or vertical route of a road, railroad, or utility line.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Almanac">Almanac</a></dt><dd class="text-gray-400 text-sm mt-2">Data transmitted by a GNSS satellite which includes orbit information on all satellites in the constellation.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Altitude">Altitude</a></dt><dd class="text-gray-400 text-sm mt-2">The vertical distance of a level, a point or an object considered as a point, measured from mean sea level.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Ambiguity%20Resolution">Ambiguity Resolution</a></dt><dd class="text-gray-400 text-sm mt-2">The process of determining the integer number of cycles in the carrier phase measurement in GNSS.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Angle%20of%20Repose">Angle of Repose</a></dt><dd class="text-gray-400 text-sm mt-2">The steepest angle at which a sloping surface formed of a particular loose material is stable.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Antenna%20Height">Antenna Height</a></dt><dd class="text-gray-400 text-sm mt-2">The vertical distance from the ground marker to the phase center of the GNSS antenna.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Astronomic%20North">Astronomic North</a></dt><dd class="text-gray-400 text-sm mt-2">The direction of the earth's axis of rotation.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Autolevel">Autolevel</a></dt><dd class="text-gray-400 text-sm mt-2">A leveling instrument that automatically levels the line of sight via a compensator.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Azimuth">Azimuth</a></dt><dd class="text-gray-400 text-sm mt-2">The horizontal angle measured clockwise from a north base line to a survey line.</dd></div>
+                    </dl>
+                </section>
+                <section id="section-B" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">B</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Backsight">Backsight</a></dt><dd class="text-gray-400 text-sm mt-2">A reading taken on a point of known coordinates to establish orientation or reference elevation.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Balance">Balance</a></dt><dd class="text-gray-400 text-sm mt-2">In leveling, keeping backsight and foresight distances equal to eliminate instrumental errors.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Base%20Line">Base Line</a></dt><dd class="text-gray-400 text-sm mt-2">A line of known length and position used as a reference for a survey.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Base%20Station">Base Station</a></dt><dd class="text-gray-400 text-sm mt-2">A GNSS receiver set over a known point that transmits correction data to rovers.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Baseline%20(GPS)">Baseline (GPS)</a></dt><dd class="text-gray-400 text-sm mt-2">The 3D vector between two GNSS antennas derived from phase measurements.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Bathymetry">Bathymetry</a></dt><dd class="text-gray-400 text-sm mt-2">The measurement of depths of water in oceans, seas, and lakes.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Bearing">Bearing</a></dt><dd class="text-gray-400 text-sm mt-2">The direction of a line specified by the angle it makes with a meridian (usually less than 90 degrees), e.g., N 45° E.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Benchmark">Benchmark</a></dt><dd class="text-gray-400 text-sm mt-2">A marked point of known elevation, often a brass disk set in concrete.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Benchmark%20Disk">Benchmark Disk</a></dt><dd class="text-gray-400 text-sm mt-2">A physical survey marker (metal disk) set in concrete or bedrock used as a permanent reference.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Blue%20Tops">Blue Tops</a></dt><dd class="text-gray-400 text-sm mt-2">Grade stakes whose tops are set to the required grade elevation, often colored blue.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Blunder">Blunder</a></dt><dd class="text-gray-400 text-sm mt-2">A gross error or mistake in a survey, not caused by systematic or random errors.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Boundary">Boundary</a></dt><dd class="text-gray-400 text-sm mt-2">A line separating two distinct parcels of land.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Breakline">Breakline</a></dt><dd class="text-gray-400 text-sm mt-2">A line in a DTM that represents a distinct change in slope, such as a ridge or curb.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Bubbles">Bubbles</a></dt><dd class="text-gray-400 text-sm mt-2">Spirit levels used to level instruments or rods.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Buffer">Buffer</a></dt><dd class="text-gray-400 text-sm mt-2">A zone created at a specified distance around a feature in GIS or mapping.</dd></div>
+                    </dl>
+                </section>
+                <section id="section-C" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">C</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Cadastral%20Survey">Cadastral Survey</a></dt><dd class="text-gray-400 text-sm mt-2">A survey performed to define boundary lines and land ownership, particularly public lands.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Calibration">Calibration</a></dt><dd class="text-gray-400 text-sm mt-2">The process of checking and adjusting an instrument against a standard.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Catenary">Catenary</a></dt><dd class="text-gray-400 text-sm mt-2">The curve assumed by a tape or chain hanging freely between two points.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Celestial%20Sphere">Celestial Sphere</a></dt><dd class="text-gray-400 text-sm mt-2">An imaginary sphere of infinite radius surrounding the earth, used in astronomy.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Chain">Chain</a></dt><dd class="text-gray-400 text-sm mt-2">A unit of length equal to 66 feet, used historically in public land surveys (Gunter's Chain).</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Chaining">Chaining</a></dt><dd class="text-gray-400 text-sm mt-2">The operation of measuring distance with a tape or chain.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Chord">Chord</a></dt><dd class="text-gray-400 text-sm mt-2">A straight line connecting two points on a curve.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Chorography">Chorography</a></dt><dd class="text-gray-400 text-sm mt-2">The art of describing or mapping a region or district.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Clinometer">Clinometer</a></dt><dd class="text-gray-400 text-sm mt-2">An instrument used for measuring the angle or elevation of slopes.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Closed%20Traverse">Closed Traverse</a></dt><dd class="text-gray-400 text-sm mt-2">A traverse that starts and ends at the same point or at points of known position.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Closure">Closure</a></dt><dd class="text-gray-400 text-sm mt-2">The discrepancy between the starting and ending coordinates of a survey loop.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Collimation">Collimation</a></dt><dd class="text-gray-400 text-sm mt-2">The process of aligning the optical axis of an instrument.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Compass%20Rule">Compass Rule</a></dt><dd class="text-gray-400 text-sm mt-2">A method of adjusting a traverse where errors are distributed in proportion to the length of the lines (Bowditch Rule).</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Constellation">Constellation</a></dt><dd class="text-gray-400 text-sm mt-2">The set of satellites belonging to a specific GNSS system (e.g., GPS, GLONASS).</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Construction%20Staking">Construction Staking</a></dt><dd class="text-gray-400 text-sm mt-2">Setting markers in the ground to guide construction activities.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Contour">Contour</a></dt><dd class="text-gray-400 text-sm mt-2">A line connecting points of equal elevation.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Control%20Network">Control Network</a></dt><dd class="text-gray-400 text-sm mt-2">An interrelated system of control points that provides a framework for detailed surveys.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Control%20Point">Control Point</a></dt><dd class="text-gray-400 text-sm mt-2">A point with precisely known coordinates used as a reference for other measurements.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Coordinate%20Geometry%20(COGO)">Coordinate Geometry (COGO)</a></dt><dd class="text-gray-400 text-sm mt-2">The computational methods used to calculate bearings, distances, and coordinates from survey data.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Corner">Corner</a></dt><dd class="text-gray-400 text-sm mt-2">A point where boundary lines intersect.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Correction">Correction</a></dt><dd class="text-gray-400 text-sm mt-2">A value applied to a measurement to reduce the effect of errors.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#CORS">CORS</a></dt><dd class="text-gray-400 text-sm mt-2">Continuously Operating Reference Station — a permanent GNSS site providing correction data and long-term stability.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Cross%20Section">Cross Section</a></dt><dd class="text-gray-400 text-sm mt-2">A profile of the ground taken perpendicular to a centerline.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Cut%20Sheet">Cut Sheet</a></dt><dd class="text-gray-400 text-sm mt-2">A document showing the depth of excavation or fill required at specific stakes.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Cycle%20Slip">Cycle Slip</a></dt><dd class="text-gray-400 text-sm mt-2">A discontinuity in the measured carrier phase resulting from a temporary loss of lock.</dd></div>
+                    </dl>
+                </section>
+                <section id="section-D" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">D</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Datum">Datum</a></dt><dd class="text-gray-400 text-sm mt-2">A reference system or surface (like mean sea level or an ellipsoid) against which measurements are made.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Declination">Declination</a></dt><dd class="text-gray-400 text-sm mt-2">The angle between magnetic north and true north.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Deed">Deed</a></dt><dd class="text-gray-400 text-sm mt-2">A legal document transferring ownership of land, containing the legal description.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Deflection%20Angle">Deflection Angle</a></dt><dd class="text-gray-400 text-sm mt-2">The horizontal angle measured from the prolongation of the preceding line to the following line.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Degree%20of%20Curvature">Degree of Curvature</a></dt><dd class="text-gray-400 text-sm mt-2">The angle subtended by a 100-foot arc (or chord) of a curve.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Departure">Departure</a></dt><dd class="text-gray-400 text-sm mt-2">The east-west component of a traverse line (Easting difference).</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Differential%20Correction">Differential Correction</a></dt><dd class="text-gray-400 text-sm mt-2">GNSS corrections computed at a known location and applied to rover observations to reduce error.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Differential%20Leveling">Differential Leveling</a></dt><dd class="text-gray-400 text-sm mt-2">The process of measuring the difference in elevation between two points using a level and rod.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Digital%20Elevation%20Model%20(DEM)">Digital Elevation Model (DEM)</a></dt><dd class="text-gray-400 text-sm mt-2">A raster representation of bare-earth elevations at regular grid intervals.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Digital%20Terrain%20Model%20(DTM)">Digital Terrain Model (DTM)</a></dt><dd class="text-gray-400 text-sm mt-2">A 3D representation of the ground surface consisting of points and breaklines.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Dilution%20of%20Precision%20(DOP)">Dilution of Precision (DOP)</a></dt><dd class="text-gray-400 text-sm mt-2">A measure of the geometric strength of the satellite configuration.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Double%20Centering">Double Centering</a></dt><dd class="text-gray-400 text-sm mt-2">A method of prolonging a straight line by taking two sights, one with the telescope direct and one reversed.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Dumpy%20Level">Dumpy Level</a></dt><dd class="text-gray-400 text-sm mt-2">A traditional leveling instrument with a telescope rigidly attached to the vertical axis.</dd></div>
+                    </dl>
+                </section>
+                <section id="section-E" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">E</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Easement">Easement</a></dt><dd class="text-gray-400 text-sm mt-2">A right to cross or otherwise use someone else's land for a specified purpose.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Easting">Easting</a></dt><dd class="text-gray-400 text-sm mt-2">The x-coordinate in a grid coordinate system.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Eccentricity">Eccentricity</a></dt><dd class="text-gray-400 text-sm mt-2">The deviation of an instrument or target from the true center of the station.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#EDM">EDM</a></dt><dd class="text-gray-400 text-sm mt-2">Electronic Distance Measurement device.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Elevation">Elevation</a></dt><dd class="text-gray-400 text-sm mt-2">Height above a given datum, usually mean sea level (Orthometric Height).</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Ellipsoid">Ellipsoid</a></dt><dd class="text-gray-400 text-sm mt-2">A smooth mathematical surface approximating the earth's shape, used in GPS calculations.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Ellipsoid%20Height">Ellipsoid Height</a></dt><dd class="text-gray-400 text-sm mt-2">The height of a point measured along the normal to the reference ellipsoid.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Encroachment">Encroachment</a></dt><dd class="text-gray-400 text-sm mt-2">The intrusion of a structure or improvement onto another's property.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Ephemeris">Ephemeris</a></dt><dd class="text-gray-400 text-sm mt-2">A table giving the calculated positions of a celestial object (or satellite) at regular intervals.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Epoch">Epoch</a></dt><dd class="text-gray-400 text-sm mt-2">A specific point in time used to define the coordinates of a dynamic system.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Error%20of%20Closure">Error of Closure</a></dt><dd class="text-gray-400 text-sm mt-2">The distance between the starting point and the calculated ending point of a closed traverse.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Error%20Propagation">Error Propagation</a></dt><dd class="text-gray-400 text-sm mt-2">The manner in which measurement uncertainties affect computed results.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Euclidean%20Distance">Euclidean Distance</a></dt><dd class="text-gray-400 text-sm mt-2">The straight-line distance between two points in 3D space.</dd></div>
+                    </dl>
+                </section>
+                <section id="section-F" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">F</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Field%20Notes">Field Notes</a></dt><dd class="text-gray-400 text-sm mt-2">The permanent record of field measurements and observations.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Fixed%20Solution">Fixed Solution</a></dt><dd class="text-gray-400 text-sm mt-2">In GNSS, a solution where integer ambiguities have been resolved, providing high precision.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Float%20Solution">Float Solution</a></dt><dd class="text-gray-400 text-sm mt-2">In GNSS, a solution where ambiguities are estimated as floating-point numbers, less precise than fixed.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Flow%20Line">Flow Line</a></dt><dd class="text-gray-400 text-sm mt-2">The path that water takes through a channel or pipe.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Footing">Footing</a></dt><dd class="text-gray-400 text-sm mt-2">The portion of a foundation that distributes structural load to the soil.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Foresight">Foresight</a></dt><dd class="text-gray-400 text-sm mt-2">A reading taken on a new or unknown point to determine its elevation or position.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Friction%20Angle">Friction Angle</a></dt><dd class="text-gray-400 text-sm mt-2">The angle that describes shear strength of soils due to internal friction.</dd></div>
+                    </dl>
+                </section>
+                <section id="section-G" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">G</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Geodesy">Geodesy</a></dt><dd class="text-gray-400 text-sm mt-2">The science of measuring the size and shape of the earth and its gravity field.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Geodetic%20Coordinates">Geodetic Coordinates</a></dt><dd class="text-gray-400 text-sm mt-2">Coordinates (Latitude, Longitude, Height) defined relative to an ellipsoid.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Geoid">Geoid</a></dt><dd class="text-gray-400 text-sm mt-2">The equipotential surface of the Earth's gravity field that fits mean sea level, used for elevations.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Geoid%20Height">Geoid Height</a></dt><dd class="text-gray-400 text-sm mt-2">The separation between the ellipsoid and the geoid (N).</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#GIS">GIS</a></dt><dd class="text-gray-400 text-sm mt-2">Geographic Information System.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#GLO">GLO</a></dt><dd class="text-gray-400 text-sm mt-2">General Land Office (historical US agency responsible for public land surveys).</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#GNSS">GNSS</a></dt><dd class="text-gray-400 text-sm mt-2">Global Navigation Satellite System (includes GPS, GLONASS, Galileo, BeiDou).</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Grade">Grade</a></dt><dd class="text-gray-400 text-sm mt-2">The slope of a road, channel, or natural ground.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Gradient">Gradient</a></dt><dd class="text-gray-400 text-sm mt-2">Rate of rise or fall along a specific line.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Grid%20Distance">Grid Distance</a></dt><dd class="text-gray-400 text-sm mt-2">Distance between points after projection to the mapping grid surface.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Grid%20North">Grid North</a></dt><dd class="text-gray-400 text-sm mt-2">The direction of the vertical grid lines on a map projection.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Ground%20Distance">Ground Distance</a></dt><dd class="text-gray-400 text-sm mt-2">The true distance measured on the topographic surface, before reduction to grid.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Gunter's%20Chain">Gunter's Chain</a></dt><dd class="text-gray-400 text-sm mt-2">A 66-foot chain divided into 100 links.</dd></div>
+                    </dl>
+                </section>
+                <section id="section-H" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">H</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Hectare">Hectare</a></dt><dd class="text-gray-400 text-sm mt-2">A metric unit of square measure, equal to 100 ares or 10,000 square meters.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Height%20of%20Instrument%20(HI)">Height of Instrument (HI)</a></dt><dd class="text-gray-400 text-sm mt-2">The elevation of the line of sight of a leveling instrument.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Horizon">Horizon</a></dt><dd class="text-gray-400 text-sm mt-2">The line at which the earth's surface and the sky appear to meet.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Horizontal%20Control">Horizontal Control</a></dt><dd class="text-gray-400 text-sm mt-2">A network of stations with known coordinates used to control horizontal mapping.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Horizontal%20Datum">Horizontal Datum</a></dt><dd class="text-gray-400 text-sm mt-2">A reference surface and origin defining the positions of points in a horizontal coordinate system.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Hub">Hub</a></dt><dd class="text-gray-400 text-sm mt-2">A temporary survey marker, often a wooden stake with a tack, used for precise positioning.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Hydraulic%20Grade%20Line">Hydraulic Grade Line</a></dt><dd class="text-gray-400 text-sm mt-2">A profile representing the elevation of hydraulic energy in a flowing system.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Hydrographic%20Survey">Hydrographic Survey</a></dt><dd class="text-gray-400 text-sm mt-2">A survey concerning bodies of water, including depth, shoreline, and currents.</dd></div>
+                    </dl>
+                </section>
+                <section id="section-I" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">I</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Instrument%20Constant">Instrument Constant</a></dt><dd class="text-gray-400 text-sm mt-2">A value used to correct systematic errors associated with a measuring instrument.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Interior%20Angle">Interior Angle</a></dt><dd class="text-gray-400 text-sm mt-2">An angle inside a polygon.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Interpolation">Interpolation</a></dt><dd class="text-gray-400 text-sm mt-2">Estimating the value of a function between two known values (e.g., contour lines).</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Interval">Interval</a></dt><dd class="text-gray-400 text-sm mt-2">The spacing between contours, cross sections, or other regularly repeated measurements.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Invert">Invert</a></dt><dd class="text-gray-400 text-sm mt-2">The lowest point on the inside of a pipe or drainage channel.</dd></div>
+                    </dl>
+                </section>
+                <section id="section-J" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">J</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Jacob's%20Staff">Jacob's Staff</a></dt><dd class="text-gray-400 text-sm mt-2">A single pole used to support a compass or other simple instrument.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Joint%20Ownership">Joint Ownership</a></dt><dd class="text-gray-400 text-sm mt-2">Ownership of the same parcel by two or more parties with undivided interests.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Julian%20Date">Julian Date</a></dt><dd class="text-gray-400 text-sm mt-2">A continuous count of days used in astronomy and GNSS timing.</dd></div>
+                    </dl>
+                </section>
+                <section id="section-K" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">K</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#K-Factor">K-Factor</a></dt><dd class="text-gray-400 text-sm mt-2">A coefficient used to describe effective earth curvature in refraction models for line-of-sight work.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Kinematic%20GPS">Kinematic GPS</a></dt><dd class="text-gray-400 text-sm mt-2">A GPS survey technique where the receiver is in continuous motion to collect a trajectory.</dd></div>
+                    </dl>
+                </section>
+                <section id="section-L" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">L</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Latitude">Latitude</a></dt><dd class="text-gray-400 text-sm mt-2">Angular distance north or south of the equator.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Least%20Squares">Least Squares</a></dt><dd class="text-gray-400 text-sm mt-2">A mathematical method for adjusting survey data by minimizing the sum of the squares of the weighted residuals.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Legal%20Description">Legal Description</a></dt><dd class="text-gray-400 text-sm mt-2">A written description of a parcel of land that identifies it for legal purposes.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Leveling">Leveling</a></dt><dd class="text-gray-400 text-sm mt-2">The operation of measuring vertical distance differences.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#LiDAR">LiDAR</a></dt><dd class="text-gray-400 text-sm mt-2">Light Detection and Ranging; remote sensing method using light in the form of a pulsed laser.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Line%20of%20Occupation">Line of Occupation</a></dt><dd class="text-gray-400 text-sm mt-2">The physical line evidenced by fences, walls, or improvements that may or may not coincide with the record boundary.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Line%20of%20Sight">Line of Sight</a></dt><dd class="text-gray-400 text-sm mt-2">The straight line between the observer and the target.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Link">Link</a></dt><dd class="text-gray-400 text-sm mt-2">One of the 100 parts of a Gunter's chain, equal to 7.92 inches.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Local%20Coordinate%20System">Local Coordinate System</a></dt><dd class="text-gray-400 text-sm mt-2">A project-specific coordinate frame not directly tied to a geodetic datum.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Longitude">Longitude</a></dt><dd class="text-gray-400 text-sm mt-2">Angular distance east or west of the Prime Meridian.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Lot">Lot</a></dt><dd class="text-gray-400 text-sm mt-2">A designated parcel of land established by a plat.</dd></div>
+                    </dl>
+                </section>
+                <section id="section-M" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">M</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Magnetic%20North">Magnetic North</a></dt><dd class="text-gray-400 text-sm mt-2">The direction a compass needle points, aligned with the earth's magnetic field.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Map%20Projection">Map Projection</a></dt><dd class="text-gray-400 text-sm mt-2">A systematic transformation of the latitudes and longitudes of locations on a sphere into locations on a plane.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Mean%20High%20Water%20(MHW)">Mean High Water (MHW)</a></dt><dd class="text-gray-400 text-sm mt-2">The average of all high tides over a defined period, used as a tidal datum.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Mean%20Sea%20Level">Mean Sea Level</a></dt><dd class="text-gray-400 text-sm mt-2">The average height of the sea for all stages of the tide, used as a vertical datum.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Meander%20Line">Meander Line</a></dt><dd class="text-gray-400 text-sm mt-2">A traverse run along the sinuosities of a water body, not a boundary line itself.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Meridian">Meridian</a></dt><dd class="text-gray-400 text-sm mt-2">A line of longitude; a reference line for directions.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Metes%20and%20Bounds">Metes and Bounds</a></dt><dd class="text-gray-400 text-sm mt-2">A method of describing land by listing compass directions and distances of boundaries.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Model%20Space">Model Space</a></dt><dd class="text-gray-400 text-sm mt-2">The environment in CAD where objects are drawn at full scale.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Monument">Monument</a></dt><dd class="text-gray-400 text-sm mt-2">A physical object marking a survey point (e.g., rebar, stone, pipe).</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Multipath">Multipath</a></dt><dd class="text-gray-400 text-sm mt-2">Errors in GNSS caused by signals reflecting off surfaces before reaching the antenna.</dd></div>
+                    </dl>
+                </section>
+                <section id="section-N" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">N</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#NAD27">NAD27</a></dt><dd class="text-gray-400 text-sm mt-2">North American Datum of 1927.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#NAD83">NAD83</a></dt><dd class="text-gray-400 text-sm mt-2">North American Datum of 1983.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Nadir">Nadir</a></dt><dd class="text-gray-400 text-sm mt-2">The point on the celestial sphere directly below the observer.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#NAVD88">NAVD88</a></dt><dd class="text-gray-400 text-sm mt-2">North American Vertical Datum of 1988.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Navigable">Navigable</a></dt><dd class="text-gray-400 text-sm mt-2">Waterways capable of being used for public transportation or commerce.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Network%20Adjustment">Network Adjustment</a></dt><dd class="text-gray-400 text-sm mt-2">Adjusting a survey network to minimize errors.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Network%20RTK">Network RTK</a></dt><dd class="text-gray-400 text-sm mt-2">An RTK method where corrections are derived from a network of reference stations rather than a single base.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#NGS">NGS</a></dt><dd class="text-gray-400 text-sm mt-2">National Geodetic Survey.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Normal%20Section">Normal Section</a></dt><dd class="text-gray-400 text-sm mt-2">A cross section taken at right angles to the alignment of a roadway or pipeline.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Northing">Northing</a></dt><dd class="text-gray-400 text-sm mt-2">The distance north from the origin of a coordinate system.</dd></div>
+                    </dl>
+                </section>
+                <section id="section-O" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">O</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Oblique">Oblique</a></dt><dd class="text-gray-400 text-sm mt-2">Neither parallel nor perpendicular.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Observation%20Window">Observation Window</a></dt><dd class="text-gray-400 text-sm mt-2">The time period over which GNSS data is collected for a particular station.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Occupied%20Station">Occupied Station</a></dt><dd class="text-gray-400 text-sm mt-2">The point over which the surveying instrument is set up.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Occupy">Occupy</a></dt><dd class="text-gray-400 text-sm mt-2">To set up an instrument or GNSS receiver over a control point for observation.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Offset">Offset</a></dt><dd class="text-gray-400 text-sm mt-2">A measurement taken perpendicular to a survey line.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Offset%20Line">Offset Line</a></dt><dd class="text-gray-400 text-sm mt-2">A line established parallel to the main survey line.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Opus">Opus</a></dt><dd class="text-gray-400 text-sm mt-2">Online Positioning User Service (provided by NGS).</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Origin">Origin</a></dt><dd class="text-gray-400 text-sm mt-2">The point of zero coordinates.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Orthometric%20Height">Orthometric Height</a></dt><dd class="text-gray-400 text-sm mt-2">Elevation above the geoid (sea level).</dd></div>
+                    </dl>
+                </section>
+                <section id="section-P" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">P</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Parallax">Parallax</a></dt><dd class="text-gray-400 text-sm mt-2">Apparent displacement of an object due to a change in observer position; optical error in instruments.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Parcel">Parcel</a></dt><dd class="text-gray-400 text-sm mt-2">A defined piece of land.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Parcel%20Fabric">Parcel Fabric</a></dt><dd class="text-gray-400 text-sm mt-2">A GIS data model that manages parcels, boundaries, and legal record histories.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Percent%20Slope">Percent Slope</a></dt><dd class="text-gray-400 text-sm mt-2">The ratio of vertical rise to horizontal run, expressed as a percentage.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Phase%20Center">Phase Center</a></dt><dd class="text-gray-400 text-sm mt-2">The electrical center of a GNSS antenna.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Photogrammetry">Photogrammetry</a></dt><dd class="text-gray-400 text-sm mt-2">The art and science of obtaining reliable information from noncontact imaging.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Plat">Plat</a></dt><dd class="text-gray-400 text-sm mt-2">A map drawn to scale showing the divisions of a piece of land.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Plumb%20Bob">Plumb Bob</a></dt><dd class="text-gray-400 text-sm mt-2">A weight suspended by a string used to establish a vertical line.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Point%20Cloud">Point Cloud</a></dt><dd class="text-gray-400 text-sm mt-2">A set of data points in space, usually produced by 3D scanners.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Point%20of%20Beginning%20(POB)">Point of Beginning (POB)</a></dt><dd class="text-gray-400 text-sm mt-2">The starting point of a metes and bounds description.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Pole">Pole</a></dt><dd class="text-gray-400 text-sm mt-2">A rod used to hold a prism or GPS antenna.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#PPP">PPP</a></dt><dd class="text-gray-400 text-sm mt-2">Precise Point Positioning — a GNSS processing technique using precise satellite products for standalone positioning.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Precision">Precision</a></dt><dd class="text-gray-400 text-sm mt-2">The degree of refinement in measurement; consistency.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Prime%20Meridian">Prime Meridian</a></dt><dd class="text-gray-400 text-sm mt-2">The meridian at 0 degrees longitude, passing through Greenwich.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Prism">Prism</a></dt><dd class="text-gray-400 text-sm mt-2">A retroreflector used with an EDM to reflect the signal back.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Profile">Profile</a></dt><dd class="text-gray-400 text-sm mt-2">A cross-sectional view of the ground along a line.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Public%20Land%20Survey%20System%20(PLSS)">Public Land Survey System (PLSS)</a></dt><dd class="text-gray-400 text-sm mt-2">The surveying method used to divide land in the US (Township and Range).</dd></div>
+                    </dl>
+                </section>
+                <section id="section-Q" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">Q</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Quadrangle%20Map">Quadrangle Map</a></dt><dd class="text-gray-400 text-sm mt-2">A topographic map bounded by lines of latitude and longitude, typically produced by a national mapping agency.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Quadrant">Quadrant</a></dt><dd class="text-gray-400 text-sm mt-2">One of the four quarters of a circle (NE, SE, SW, NW).</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Quadrilateral">Quadrilateral</a></dt><dd class="text-gray-400 text-sm mt-2">A four-sided polygon used in triangulation figures.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Quarter%20Section">Quarter Section</a></dt><dd class="text-gray-400 text-sm mt-2">One-fourth of a section (160 acres).</dd></div>
+                    </dl>
+                </section>
+                <section id="section-R" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">R</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Radial%20Stakeout">Radial Stakeout</a></dt><dd class="text-gray-400 text-sm mt-2">Staking method where points are set by distance and bearing from a single setup.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Radial%20Survey">Radial Survey</a></dt><dd class="text-gray-400 text-sm mt-2">A survey method where points are located by direction and distance from a central point.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Range">Range</a></dt><dd class="text-gray-400 text-sm mt-2">A vertical column of townships in the PLSS.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Range%20Pole">Range Pole</a></dt><dd class="text-gray-400 text-sm mt-2">A long pole used as a sighting target.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Real%20Property">Real Property</a></dt><dd class="text-gray-400 text-sm mt-2">Land and anything growing on, attached to, or erected on it.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Redundancy">Redundancy</a></dt><dd class="text-gray-400 text-sm mt-2">Extra measurements or observations used to strengthen a survey and detect blunders.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Resection">Resection</a></dt><dd class="text-gray-400 text-sm mt-2">Determining position by measuring angles/distances to known points (Free Stationing).</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Retracement">Retracement</a></dt><dd class="text-gray-400 text-sm mt-2">A survey made to re-establish old boundary lines.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Right%20of%20Way">Right of Way</a></dt><dd class="text-gray-400 text-sm mt-2">A strip of land granted for transportation or utility purposes.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#RINEX">RINEX</a></dt><dd class="text-gray-400 text-sm mt-2">Receiver Independent Exchange Format; standard format for GPS data.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Riparian%20Rights">Riparian Rights</a></dt><dd class="text-gray-400 text-sm mt-2">Rights of landowners whose land touches a natural body of water.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Robotic%20Total%20Station">Robotic Total Station</a></dt><dd class="text-gray-400 text-sm mt-2">A total station that can automatically track a prism and be operated remotely.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Rod">Rod</a></dt><dd class="text-gray-400 text-sm mt-2">A graduated staff used in leveling.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Rover">Rover</a></dt><dd class="text-gray-400 text-sm mt-2">The mobile GNSS receiver used to collect data points.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#RTK">RTK</a></dt><dd class="text-gray-400 text-sm mt-2">Real-Time Kinematic; high-precision GPS technique providing real-time corrections.</dd></div>
+                    </dl>
+                </section>
+                <section id="section-S" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">S</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Scale">Scale</a></dt><dd class="text-gray-400 text-sm mt-2">The ratio between distance on a map and distance on the ground.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Section">Section</a></dt><dd class="text-gray-400 text-sm mt-2">A unit of land area in the PLSS, one mile square (640 acres).</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Session">Session</a></dt><dd class="text-gray-400 text-sm mt-2">A continuous period of GNSS data collection treated as a single observation.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Setup">Setup</a></dt><dd class="text-gray-400 text-sm mt-2">The process of positioning and leveling a surveying instrument over a point.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Sideshot">Sideshot</a></dt><dd class="text-gray-400 text-sm mt-2">A measurement to a point that is not part of the main traverse loop.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Slope">Slope</a></dt><dd class="text-gray-400 text-sm mt-2">An inclined surface.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Split%20Line">Split Line</a></dt><dd class="text-gray-400 text-sm mt-2">A boundary line that divides a larger parcel into smaller tracts.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Stadia">Stadia</a></dt><dd class="text-gray-400 text-sm mt-2">A method of measuring distance using the crosshairs of a telescope.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Stake">Stake</a></dt><dd class="text-gray-400 text-sm mt-2">A marker driven into the ground to indicate a location.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#State%20Plane%20Coordinates">State Plane Coordinates</a></dt><dd class="text-gray-400 text-sm mt-2">A grid coordinate system used in the US for mapping, specific to each state.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Station">Station</a></dt><dd class="text-gray-400 text-sm mt-2">A defined point on a survey line, often marked by a stake (e.g., 10+00).</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Subdivision">Subdivision</a></dt><dd class="text-gray-400 text-sm mt-2">The division of a lot, tract, or parcel of land into two or more lots.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Surveying">Surveying</a></dt><dd class="text-gray-400 text-sm mt-2">The art and science of determining the relative positions of points on or near the earth's surface.</dd></div>
+                    </dl>
+                </section>
+                <section id="section-T" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">T</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Tangent">Tangent</a></dt><dd class="text-gray-400 text-sm mt-2">A straight line touching a curve at a single point.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Tape">Tape</a></dt><dd class="text-gray-400 text-sm mt-2">A flexible ruler used to measure distance (steel tape).</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Temporary%20Benchmark%20(TBM)">Temporary Benchmark (TBM)</a></dt><dd class="text-gray-400 text-sm mt-2">A stable point of assumed or transferred elevation used for short-term projects.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Theodolite">Theodolite</a></dt><dd class="text-gray-400 text-sm mt-2">A precision instrument for measuring horizontal and vertical angles.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Tie">Tie</a></dt><dd class="text-gray-400 text-sm mt-2">A measurement used to connect a survey to a known point or feature.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Topo">Topo</a></dt><dd class="text-gray-400 text-sm mt-2">Short for topographic survey.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Topography">Topography</a></dt><dd class="text-gray-400 text-sm mt-2">The configuration of a surface including its relief and natural/man-made features.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Total%20Station">Total Station</a></dt><dd class="text-gray-400 text-sm mt-2">An electronic theodolite integrated with an EDM and data collector.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Total%20Station%20Prism%20Constant">Total Station Prism Constant</a></dt><dd class="text-gray-400 text-sm mt-2">A correction applied in the EDM to account for the optical path within the prism.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Township">Township</a></dt><dd class="text-gray-400 text-sm mt-2">A unit of land in the PLSS, nominally 6 miles square.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Traverse">Traverse</a></dt><dd class="text-gray-400 text-sm mt-2">A method of surveying where lines are measured in series to create a framework.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Triangulation">Triangulation</a></dt><dd class="text-gray-400 text-sm mt-2">Surveying by forming triangles and measuring angles.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Tribrach">Tribrach</a></dt><dd class="text-gray-400 text-sm mt-2">The three-armed base of a surveying instrument that mounts to the tripod.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Trilateration">Trilateration</a></dt><dd class="text-gray-400 text-sm mt-2">Determining position by measuring distances (used in GPS).</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Tripod">Tripod</a></dt><dd class="text-gray-400 text-sm mt-2">A three-legged stand used to support a surveying instrument.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Turning%20Point">Turning Point</a></dt><dd class="text-gray-400 text-sm mt-2">A temporary point used in leveling where both foresight and backsight are taken.</dd></div>
+                    </dl>
+                </section>
+                <section id="section-U" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">U</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Undulation">Undulation</a></dt><dd class="text-gray-400 text-sm mt-2">The separation between the geoid and the ellipsoid.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Urban%20Grid">Urban Grid</a></dt><dd class="text-gray-400 text-sm mt-2">A local coordinate framework used in dense city environments, often tied to building lines or control monuments.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#USGS">USGS</a></dt><dd class="text-gray-400 text-sm mt-2">United States Geological Survey.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#UTM">UTM</a></dt><dd class="text-gray-400 text-sm mt-2">Universal Transverse Mercator coordinate system.</dd></div>
+                    </dl>
+                </section>
+                <section id="section-V" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">V</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Vector">Vector</a></dt><dd class="text-gray-400 text-sm mt-2">A quantity having both magnitude and direction (e.g., a GPS baseline).</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Vernier">Vernier</a></dt><dd class="text-gray-400 text-sm mt-2">A short scale used to read fractional parts of a graduated scale.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Vertical%20Control">Vertical Control</a></dt><dd class="text-gray-400 text-sm mt-2">Control points established specifically to govern elevations across a project.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Vertical%20Curve">Vertical Curve</a></dt><dd class="text-gray-400 text-sm mt-2">A parabolic curve used to connect two different grades on a road.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Vertical%20Datum">Vertical Datum</a></dt><dd class="text-gray-400 text-sm mt-2">A surface to which elevations are referred (e.g., NAVD88).</dd></div>
+                    </dl>
+                </section>
+                <section id="section-W" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">W</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Waypoint">Waypoint</a></dt><dd class="text-gray-400 text-sm mt-2">A stored coordinate in a navigation or mapping system used as a reference or destination.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#WGS84">WGS84</a></dt><dd class="text-gray-400 text-sm mt-2">World Geodetic System 1984; the reference frame for GPS.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Witness%20Corner">Witness Corner</a></dt><dd class="text-gray-400 text-sm mt-2">A monument set near a corner that cannot be marked directly (e.g., in a river).</dd></div>
+                    </dl>
+                </section>
+                <section id="section-X" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">X</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#X-Coordinate">X-Coordinate</a></dt><dd class="text-gray-400 text-sm mt-2">The east-west value in a Cartesian coordinate system (Easting).</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#X-Section">X-Section</a></dt><dd class="text-gray-400 text-sm mt-2">Abbreviation for Cross Section.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#XYZ%20Coordinates">XYZ Coordinates</a></dt><dd class="text-gray-400 text-sm mt-2">Cartesian coordinates describing a point in three-dimensional space.</dd></div>
+                    </dl>
+                </section>
+                <section id="section-Y" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">Y</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Y-Coordinate">Y-Coordinate</a></dt><dd class="text-gray-400 text-sm mt-2">The north-south value in a Cartesian coordinate system (Northing).</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Yaw">Yaw</a></dt><dd class="text-gray-400 text-sm mt-2">Rotation about the vertical axis.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Yield%20Line">Yield Line</a></dt><dd class="text-gray-400 text-sm mt-2">In pavement design, an idealized line where cracking or rotation is expected under load.</dd></div>
+                    </dl>
+                </section>
+                <section id="section-Z" class="scroll-mt-24">
+                    <h2 class="text-2xl font-mono font-bold text-white mb-3">Z</h2>
+                    <dl class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Zenith">Zenith</a></dt><dd class="text-gray-400 text-sm mt-2">The point on the celestial sphere directly above the observer.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Zenith%20Angle">Zenith Angle</a></dt><dd class="text-gray-400 text-sm mt-2">An angle measured from the zenith (vertical) down to the target.</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Zero">Zero</a></dt><dd class="text-gray-400 text-sm mt-2">To set an instrument reading to zero (indexing).</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Zone">Zone</a></dt><dd class="text-gray-400 text-sm mt-2">An area within a coordinate system having specific parameters (e.g., State Plane Zone).</dd></div>
+                        <div class="glass-panel p-6 rounded-lg border border-gray-800/50"><dt class="text-xl font-bold font-mono text-white"><a href="#Zone%20Number">Zone Number</a></dt><dd class="text-gray-400 text-sm mt-2">The numeric identifier for a strip of a projected coordinate system, such as a UTM or state plane zone.</dd></div>
+                    </dl>
+                </section>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div id="term-modal" class="fixed inset-0 z-50 hidden opacity-0 transition-opacity duration-300">
+        <div class="absolute inset-0 bg-black/90 backdrop-blur-md" onclick="closeModal()"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
+            <div class="w-full max-w-2xl bg-[#0a0a0f] border border-gray-700 rounded-xl shadow-2xl pointer-events-auto transform scale-95 transition-transform duration-300 flex flex-col max-h-[90vh]" id="modal-panel">
+                <!-- Modal Content injected here -->
+                <div id="modal-body" class="p-0 flex flex-col h-full overflow-hidden rounded-xl relative"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Term Modal -->
+    <div id="add-modal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/90 backdrop-blur-md" onclick="closeAddModal()"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4">
+             <div class="w-full max-w-lg bg-[#0a0a0f] border border-gray-700 rounded-xl p-6 shadow-2xl relative">
+                <h2 class="text-xl font-mono font-bold text-white mb-6">Add New Term</h2>
+                <form id="add-form" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-mono text-gray-500 mb-1">TERM</label>
+                        <input type="text" id="new-term" class="w-full bg-black border border-gray-800 p-3 rounded text-white focus:border-tech-blue outline-none" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono text-gray-500 mb-1">DEFINITION</label>
+                        <textarea id="new-def" class="w-full bg-black border border-gray-800 p-3 rounded text-white h-24 focus:border-tech-blue outline-none" required></textarea>
+                    </div>
+                    <div>
+                         <label class="block text-xs font-mono text-gray-500 mb-1">EXAMPLE / CONTEXT</label>
+                        <textarea id="new-ex" class="w-full bg-black border border-gray-800 p-3 rounded text-white h-20 focus:border-tech-blue outline-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-tech-blue text-black font-bold font-mono py-3 rounded hover:bg-white transition-colors">SAVE TO DICTIONARY</button>
+                </form>
+                <button onclick="closeAddModal()" class="absolute top-4 right-4 text-gray-500 hover:text-white">✕</button>
+             </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Create a robust room object: if WebsimSocket isn't available, provide a light offline stub
+        const room = (typeof WebsimSocket !== 'undefined') ? new WebsimSocket() : {
+            collection: (name) => ({
+                // Minimal stub to avoid runtime errors in offline environments
+                getList: async () => [],
+                create: async (rec) => ({ ...rec, id: rec.term || Math.random().toString(36).slice(2) }),
+                update: async () => {},
+                delete: async () => {}
+            })
+        };
+
+        // --- Data Seeding ---
+        const SEED_DATA = [
+            // A
+            { term: 'Abney Level', letter: 'A', def: 'A handheld surveying instrument used to measure vertical angles and slopes.' },
+            { term: 'Absolute Positioning', letter: 'A', def: 'Positioning mode where a position is determined with respect to a geocentric coordinate system, typically using a single GNSS receiver.' },
+            { term: 'Accuracy', letter: 'A', def: 'The closeness of a measurement to the true value.' },
+            { term: 'Acre', letter: 'A', def: 'A unit of land area equal to 43,560 square feet.' },
+            { term: 'Adjustment', letter: 'A', def: 'The process of distributing errors in a survey network to satisfy geometric conditions, often using Least Squares.' },
+            { term: 'Aerial Photogrammetry', letter: 'A', def: 'The science of making measurements from photographs, especially for recovering exact positions of surface points.' },
+            { term: 'Alidade', letter: 'A', def: 'A sighting device or pointer for determining directions or measuring angles on a plane table.' },
+            { term: 'Alignment', letter: 'A', def: 'The horizontal or vertical route of a road, railroad, or utility line.' },
+            { term: 'Almanac', letter: 'A', def: 'Data transmitted by a GNSS satellite which includes orbit information on all satellites in the constellation.' },
+            { term: 'Altitude', letter: 'A', def: 'The vertical distance of a level, a point or an object considered as a point, measured from mean sea level.' },
+            { term: 'Ambiguity Resolution', letter: 'A', def: 'The process of determining the integer number of cycles in the carrier phase measurement in GNSS.' },
+            { term: 'Angle of Repose', letter: 'A', def: 'The steepest angle at which a sloping surface formed of a particular loose material is stable.' },
+            { term: 'Antenna Height', letter: 'A', def: 'The vertical distance from the ground marker to the phase center of the GNSS antenna.' },
+            { term: 'Astronomic North', letter: 'A', def: 'The direction of the earth\'s axis of rotation.' },
+            { term: 'Autolevel', letter: 'A', def: 'A leveling instrument that automatically levels the line of sight via a compensator.' },
+            { term: 'Azimuth', letter: 'A', def: 'The horizontal angle measured clockwise from a north base line to a survey line.' },
+
+            // B
+            { term: 'Backsight', letter: 'B', def: 'A reading taken on a point of known coordinates to establish orientation or reference elevation.' },
+            { term: 'Balance', letter: 'B', def: 'In leveling, keeping backsight and foresight distances equal to eliminate instrumental errors.' },
+            { term: 'Base Line', letter: 'B', def: 'A line of known length and position used as a reference for a survey.' },
+            { term: 'Base Station', letter: 'B', def: 'A GNSS receiver set over a known point that transmits correction data to rovers.' },
+            { term: 'Bathymetry', letter: 'B', def: 'The measurement of depths of water in oceans, seas, and lakes.' },
+            { term: 'Bearing', letter: 'B', def: 'The direction of a line specified by the angle it makes with a meridian (usually less than 90 degrees), e.g., N 45° E.' },
+            { term: 'Benchmark', letter: 'B', def: 'A marked point of known elevation, often a brass disk set in concrete.' },
+            { term: 'Benchmark Disk', letter: 'B', def: 'A physical survey marker (metal disk) set in concrete or bedrock used as a permanent reference.' },
+            { term: 'Blue Tops', letter: 'B', def: 'Grade stakes whose tops are set to the required grade elevation, often colored blue.' },
+            { term: 'Blunder', letter: 'B', def: 'A gross error or mistake in a survey, not caused by systematic or random errors.' },
+            { term: 'Boundary', letter: 'B', def: 'A line separating two distinct parcels of land.' },
+            { term: 'Breakline', letter: 'B', def: 'A line in a DTM that represents a distinct change in slope, such as a ridge or curb.' },
+            { term: 'Bubbles', letter: 'B', def: 'Spirit levels used to level instruments or rods.' },
+            
+            // C
+            { term: 'Cadastral Survey', letter: 'C', def: 'A survey performed to define boundary lines and land ownership, particularly public lands.' },
+            { term: 'Calibration', letter: 'C', def: 'The process of checking and adjusting an instrument against a standard.' },
+            { term: 'Catenary', letter: 'C', def: 'The curve assumed by a tape or chain hanging freely between two points.' },
+            { term: 'Celestial Sphere', letter: 'C', def: 'An imaginary sphere of infinite radius surrounding the earth, used in astronomy.' },
+            { term: 'CORS', letter: 'C', def: 'Continuously Operating Reference Station — a permanent GNSS site providing correction data and long-term stability.' },
+            { term: 'Chain', letter: 'C', def: 'A unit of length equal to 66 feet, used historically in public land surveys (Gunter\'s Chain).' },
+            { term: 'Chaining', letter: 'C', def: 'The operation of measuring distance with a tape or chain.' },
+            { term: 'Chord', letter: 'C', def: 'A straight line connecting two points on a curve.' },
+            { term: 'Chorography', letter: 'C', def: 'The art of describing or mapping a region or district.' },
+            { term: 'Clinometer', letter: 'C', def: 'An instrument used for measuring the angle or elevation of slopes.' },
+            { term: 'Closed Traverse', letter: 'C', def: 'A traverse that starts and ends at the same point or at points of known position.' },
+            { term: 'Closure', letter: 'C', def: 'The discrepancy between the starting and ending coordinates of a survey loop.' },
+            { term: 'Collimation', letter: 'C', def: 'The process of aligning the optical axis of an instrument.' },
+            { term: 'Compass Rule', letter: 'C', def: 'A method of adjusting a traverse where errors are distributed in proportion to the length of the lines (Bowditch Rule).' },
+            { term: 'Constellation', letter: 'C', def: 'The set of satellites belonging to a specific GNSS system (e.g., GPS, GLONASS).' },
+            { term: 'Construction Staking', letter: 'C', def: 'Setting markers in the ground to guide construction activities.' },
+            { term: 'Contour', letter: 'C', def: 'A line connecting points of equal elevation.' },
+            { term: 'Control Point', letter: 'C', def: 'A point with precisely known coordinates used as a reference for other measurements.' },
+            { term: 'Corner', letter: 'C', def: 'A point where boundary lines intersect.' },
+            { term: 'Correction', letter: 'C', def: 'A value applied to a measurement to reduce the effect of errors.' },
+            { term: 'Cross Section', letter: 'C', def: 'A profile of the ground taken perpendicular to a centerline.' },
+            { term: 'Cut Sheet', letter: 'C', def: 'A document showing the depth of excavation or fill required at specific stakes.' },
+            { term: 'Cycle Slip', letter: 'C', def: 'A discontinuity in the measured carrier phase resulting from a temporary loss of lock.' },
+
+            // D
+            { term: 'Datum', letter: 'D', def: 'A reference system or surface (like mean sea level or an ellipsoid) against which measurements are made.' },
+            { term: 'Declination', letter: 'D', def: 'The angle between magnetic north and true north.' },
+            { term: 'Deed', letter: 'D', def: 'A legal document transferring ownership of land, containing the legal description.' },
+            { term: 'Deflection Angle', letter: 'D', def: 'The horizontal angle measured from the prolongation of the preceding line to the following line.' },
+            { term: 'Degree of Curvature', letter: 'D', def: 'The angle subtended by a 100-foot arc (or chord) of a curve.' },
+            { term: 'Departure', letter: 'D', def: 'The east-west component of a traverse line (Easting difference).' },
+            { term: 'Differential Leveling', letter: 'D', def: 'The process of measuring the difference in elevation between two points using a level and rod.' },
+            { term: 'Digital Terrain Model (DTM)', letter: 'D', def: 'A 3D representation of the ground surface consisting of points and breaklines.' },
+            { term: 'Dilution of Precision (DOP)', letter: 'D', def: 'A measure of the geometric strength of the satellite configuration.' },
+            { term: 'Double Centering', letter: 'D', def: 'A method of prolonging a straight line by taking two sights, one with the telescope direct and one reversed.' },
+            { term: 'Dumpy Level', letter: 'D', def: 'A traditional leveling instrument with a telescope rigidly attached to the vertical axis.' },
+
+            // E
+            { term: 'Easement', letter: 'E', def: 'A right to cross or otherwise use someone else\'s land for a specified purpose.' },
+            { term: 'Easting', letter: 'E', def: 'The x-coordinate in a grid coordinate system.' },
+            { term: 'Eccentricity', letter: 'E', def: 'The deviation of an instrument or target from the true center of the station.' },
+            { term: 'EDM', letter: 'E', def: 'Electronic Distance Measurement device.' },
+            { term: 'Elevation', letter: 'E', def: 'Height above a given datum, usually mean sea level (Orthometric Height).' },
+            { term: 'Ellipsoid', letter: 'E', def: 'A smooth mathematical surface approximating the earth\'s shape, used in GPS calculations.' },
+            { term: 'Encroachment', letter: 'E', def: 'The intrusion of a structure or improvement onto another\'s property.' },
+            { term: 'Ephemeris', letter: 'E', def: 'A table giving the calculated positions of a celestial object (or satellite) at regular intervals.' },
+            { term: 'Epoch', letter: 'E', def: 'A specific point in time used to define the coordinates of a dynamic system.' },
+            { term: 'Error of Closure', letter: 'E', def: 'The distance between the starting point and the calculated ending point of a closed traverse.' },
+            { term: 'Euclidean Distance', letter: 'E', def: 'The straight-line distance between two points in 3D space.' },
+
+            // F
+            { term: 'Foresight', letter: 'F', def: 'A reading taken on a new or unknown point to determine its elevation or position.' },
+            { term: 'Field Notes', letter: 'F', def: 'The permanent record of field measurements and observations.' },
+            { term: 'Fixed Solution', letter: 'F', def: 'In GNSS, a solution where integer ambiguities have been resolved, providing high precision.' },
+            { term: 'Float Solution', letter: 'F', def: 'In GNSS, a solution where ambiguities are estimated as floating-point numbers, less precise than fixed.' },
+            { term: 'Flow Line', letter: 'F', def: 'The path that water takes through a channel or pipe.' },
+            { term: 'Footing', letter: 'F', def: 'The portion of a foundation that distributes structural load to the soil.' },
+            
+            // G
+            { term: 'Geodesy', letter: 'G', def: 'The science of measuring the size and shape of the earth and its gravity field.' },
+            { term: 'Geodetic Coordinates', letter: 'G', def: 'Coordinates (Latitude, Longitude, Height) defined relative to an ellipsoid.' },
+            { term: 'Geoid', letter: 'G', def: 'The equipotential surface of the Earth\'s gravity field that fits mean sea level, used for elevations.' },
+            { term: 'Geoid Height', letter: 'G', def: 'The separation between the ellipsoid and the geoid (N).' },
+            { term: 'GIS', letter: 'G', def: 'Geographic Information System.' },
+            { term: 'GLO', letter: 'G', def: 'General Land Office (historical US agency responsible for public land surveys).' },
+            { term: 'GNSS', letter: 'G', def: 'Global Navigation Satellite System (includes GPS, GLONASS, Galileo, BeiDou).' },
+            { term: 'Grade', letter: 'G', def: 'The slope of a road, channel, or natural ground.' },
+            { term: 'Gradient', letter: 'G', def: 'Rate of rise or fall along a specific line.' },
+            { term: 'Grid North', letter: 'G', def: 'The direction of the vertical grid lines on a map projection.' },
+            { term: 'Gunter\'s Chain', letter: 'G', def: 'A 66-foot chain divided into 100 links.' },
+
+            // H
+            { term: 'Hectare', letter: 'H', def: 'A metric unit of square measure, equal to 100 ares or 10,000 square meters.' },
+            { term: 'Height of Instrument (HI)', letter: 'H', def: 'The elevation of the line of sight of a leveling instrument.' },
+            { term: 'Horizon', letter: 'H', def: 'The line at which the earth\'s surface and the sky appear to meet.' },
+            { term: 'Horizontal Control', letter: 'H', def: 'A network of stations with known coordinates used to control horizontal mapping.' },
+            { term: 'Hub', letter: 'H', def: 'A temporary survey marker, often a wooden stake with a tack, used for precise positioning.' },
+            { term: 'Hydrographic Survey', letter: 'H', def: 'A survey concerning bodies of water, including depth, shoreline, and currents.' },
+            { term: 'Hydraulic Grade Line', letter: 'H', def: 'A profile representing the elevation of hydraulic energy in a flowing system.' },
+            
+            // I
+            { term: 'Invert', letter: 'I', def: 'The lowest point on the inside of a pipe or drainage channel.' },
+            { term: 'Interior Angle', letter: 'I', def: 'An angle inside a polygon.' },
+            { term: 'Interpolation', letter: 'I', def: 'Estimating the value of a function between two known values (e.g., contour lines).' },
+            { term: 'Instrument Constant', letter: 'I', def: 'A value used to correct systematic errors associated with a measuring instrument.' },
+            
+            // J
+            { term: 'Jacob\'s Staff', letter: 'J', def: 'A single pole used to support a compass or other simple instrument.' },
+            { term: 'Julian Date', letter: 'J', def: 'A continuous count of days used in astronomy and GNSS timing.' },
+
+            // K
+            { term: 'Kinematic GPS', letter: 'K', def: 'A GPS survey technique where the receiver is in continuous motion to collect a trajectory.' },
+            { term: 'K-Factor', letter: 'K', def: 'A coefficient used to describe effective earth curvature in refraction models for line-of-sight work.' },
+
+            // L
+            { term: 'Latitude', letter: 'L', def: 'Angular distance north or south of the equator.' },
+            { term: 'Least Squares', letter: 'L', def: 'A mathematical method for adjusting survey data by minimizing the sum of the squares of the weighted residuals.' },
+            { term: 'Legal Description', letter: 'L', def: 'A written description of a parcel of land that identifies it for legal purposes.' },
+            { term: 'Leveling', letter: 'L', def: 'The operation of measuring vertical distance differences.' },
+            { term: 'LiDAR', letter: 'L', def: 'Light Detection and Ranging; remote sensing method using light in the form of a pulsed laser.' },
+            { term: 'Line of Sight', letter: 'L', def: 'The straight line between the observer and the target.' },
+            { term: 'Link', letter: 'L', def: 'One of the 100 parts of a Gunter\'s chain, equal to 7.92 inches.' },
+            { term: 'Longitude', letter: 'L', def: 'Angular distance east or west of the Prime Meridian.' },
+            { term: 'Lot', letter: 'L', def: 'A designated parcel of land established by a plat.' },
+            { term: 'Local Coordinate System', letter: 'L', def: 'A project-specific coordinate frame not directly tied to a geodetic datum.' },
+            
+            // M
+            { term: 'Magnetic North', letter: 'M', def: 'The direction a compass needle points, aligned with the earth\'s magnetic field.' },
+            { term: 'Map Projection', letter: 'M', def: 'A systematic transformation of the latitudes and longitudes of locations on a sphere into locations on a plane.' },
+            { term: 'Mean Sea Level', letter: 'M', def: 'The average height of the sea for all stages of the tide, used as a vertical datum.' },
+            { term: 'Meander Line', letter: 'M', def: 'A traverse run along the sinuosities of a water body, not a boundary line itself.' },
+            { term: 'Meridian', letter: 'M', def: 'A line of longitude; a reference line for directions.' },
+            { term: 'Metes and Bounds', letter: 'M', def: 'A method of describing land by listing compass directions and distances of boundaries.' },
+            { term: 'Monument', letter: 'M', def: 'A physical object marking a survey point (e.g., rebar, stone, pipe).' },
+            { term: 'Multipath', letter: 'M', def: 'Errors in GNSS caused by signals reflecting off surfaces before reaching the antenna.' },
+
+            // N
+            { term: 'NAD27', letter: 'N', def: 'North American Datum of 1927.' },
+            { term: 'NAD83', letter: 'N', def: 'North American Datum of 1983.' },
+            { term: 'Nadir', letter: 'N', def: 'The point on the celestial sphere directly below the observer.' },
+            { term: 'NAVD88', letter: 'N', def: 'North American Vertical Datum of 1988.' },
+            { term: 'Navigable', letter: 'N', def: 'Waterways capable of being used for public transportation or commerce.' },
+            { term: 'Network Adjustment', letter: 'N', def: 'Adjusting a survey network to minimize errors.' },
+            { term: 'NGS', letter: 'N', def: 'National Geodetic Survey.' },
+            { term: 'Northing', letter: 'N', def: 'The distance north from the origin of a coordinate system.' },
+            { term: 'Network RTK', letter: 'N', def: 'An RTK method where corrections are derived from a network of reference stations rather than a single base.' },
+
+            // O
+            { term: 'Oblique', letter: 'O', def: 'Neither parallel nor perpendicular.' },
+            { term: 'Occupied Station', letter: 'O', def: 'The point over which the surveying instrument is set up.' },
+            { term: 'Offset', letter: 'O', def: 'A measurement taken perpendicular to a survey line.' },
+            { term: 'Offset Line', letter: 'O', def: 'A line established parallel to the main survey line.' },
+            { term: 'Opus', letter: 'O', def: 'Online Positioning User Service (provided by NGS).' },
+            { term: 'Origin', letter: 'O', def: 'The point of zero coordinates.' },
+            { term: 'Orthometric Height', letter: 'O', def: 'Elevation above the geoid (sea level).' },
+
+            // P
+            { term: 'Parallax', letter: 'P', def: 'Apparent displacement of an object due to a change in observer position; optical error in instruments.' },
+            { term: 'Parcel', letter: 'P', def: 'A defined piece of land.' },
+            { term: 'Phase Center', letter: 'P', def: 'The electrical center of a GNSS antenna.' },
+            { term: 'Photogrammetry', letter: 'P', def: 'The art and science of obtaining reliable information from noncontact imaging.' },
+            { term: 'Plat', letter: 'P', def: 'A map drawn to scale showing the divisions of a piece of land.' },
+            { term: 'Plumb Bob', letter: 'P', def: 'A weight suspended by a string used to establish a vertical line.' },
+            { term: 'Point Cloud', letter: 'P', def: 'A set of data points in space, usually produced by 3D scanners.' },
+            { term: 'Point of Beginning (POB)', letter: 'P', def: 'The starting point of a metes and bounds description.' },
+            { term: 'Pole', letter: 'P', def: 'A rod used to hold a prism or GPS antenna.' },
+            { term: 'Precision', letter: 'P', def: 'The degree of refinement in measurement; consistency.' },
+            { term: 'Prime Meridian', letter: 'P', def: 'The meridian at 0 degrees longitude, passing through Greenwich.' },
+            { term: 'Prism', letter: 'P', def: 'A retroreflector used with an EDM to reflect the signal back.' },
+            { term: 'Profile', letter: 'P', def: 'A cross-sectional view of the ground along a line.' },
+            { term: 'Public Land Survey System (PLSS)', letter: 'P', def: 'The surveying method used to divide land in the US (Township and Range).' },
+            { term: 'PPP', letter: 'P', def: 'Precise Point Positioning — a GNSS processing technique using precise satellite products for standalone positioning.' },
+
+            // Q
+            { term: 'Quadrant', letter: 'Q', def: 'One of the four quarters of a circle (NE, SE, SW, NW).' },
+            { term: 'Quadrilateral', letter: 'Q', def: 'A four-sided polygon used in triangulation figures.' },
+            { term: 'Quarter Section', letter: 'Q', def: 'One-fourth of a section (160 acres).' },
+
+            // R
+            { term: 'Radial Survey', letter: 'R', def: 'A survey method where points are located by direction and distance from a central point.' },
+            { term: 'Range', letter: 'R', def: 'A vertical column of townships in the PLSS.' },
+            { term: 'Range Pole', letter: 'R', def: 'A long pole used as a sighting target.' },
+            { term: 'Real Property', letter: 'R', def: 'Land and anything growing on, attached to, or erected on it.' },
+            { term: 'Resection', letter: 'R', def: 'Determining position by measuring angles/distances to known points (Free Stationing).' },
+            { term: 'Retracement', letter: 'R', def: 'A survey made to re-establish old boundary lines.' },
+            { term: 'Right of Way', letter: 'R', def: 'A strip of land granted for transportation or utility purposes.' },
+            { term: 'RINEX', letter: 'R', def: 'Receiver Independent Exchange Format; standard format for GPS data.' },
+            { term: 'Riparian Rights', letter: 'R', def: 'Rights of landowners whose land touches a natural body of water.' },
+            { term: 'Robotic Total Station', letter: 'R', def: 'A total station that can automatically track a prism and be operated remotely.' },
+            { term: 'Rod', letter: 'R', def: 'A graduated staff used in leveling.' },
+            { term: 'Rover', letter: 'R', def: 'The mobile GNSS receiver used to collect data points.' },
+            { term: 'RTK', letter: 'R', def: 'Real-Time Kinematic; high-precision GPS technique providing real-time corrections.' },
+
+            // S
+            { term: 'Scale', letter: 'S', def: 'The ratio between distance on a map and distance on the ground.' },
+            { term: 'Section', letter: 'S', def: 'A unit of land area in the PLSS, one mile square (640 acres).' },
+            { term: 'Setup', letter: 'S', def: 'The process of positioning and leveling a surveying instrument over a point.' },
+            { term: 'Sideshot', letter: 'S', def: 'A measurement to a point that is not part of the main traverse loop.' },
+            { term: 'Slope', letter: 'S', def: 'An inclined surface.' },
+            { term: 'Stadia', letter: 'S', def: 'A method of measuring distance using the crosshairs of a telescope.' },
+            { term: 'Stake', letter: 'S', def: 'A marker driven into the ground to indicate a location.' },
+            { term: 'State Plane Coordinates', letter: 'S', def: 'A grid coordinate system used in the US for mapping, specific to each state.' },
+            { term: 'Station', letter: 'S', def: 'A defined point on a survey line, often marked by a stake (e.g., 10+00).' },
+            { term: 'Subdivision', letter: 'S', def: 'The division of a lot, tract, or parcel of land into two or more lots.' },
+            { term: 'Surveying', letter: 'S', def: 'The art and science of determining the relative positions of points on or near the earth\'s surface.' },
+            { term: 'Session', letter: 'S', def: 'A continuous period of GNSS data collection treated as a single observation.' },
+
+            // T
+            { term: 'Tangent', letter: 'T', def: 'A straight line touching a curve at a single point.' },
+            { term: 'Tape', letter: 'T', def: 'A flexible ruler used to measure distance (steel tape).' },
+            { term: 'Theodolite', letter: 'T', def: 'A precision instrument for measuring horizontal and vertical angles.' },
+            { term: 'Tie', letter: 'T', def: 'A measurement used to connect a survey to a known point or feature.' },
+            { term: 'Topo', letter: 'T', def: 'Short for topographic survey.' },
+            { term: 'Topography', letter: 'T', def: 'The configuration of a surface including its relief and natural/man-made features.' },
+            { term: 'Total Station', letter: 'T', def: 'An electronic theodolite integrated with an EDM and data collector.' },
+            { term: 'Township', letter: 'T', def: 'A unit of land in the PLSS, nominally 6 miles square.' },
+            { term: 'Traverse', letter: 'T', def: 'A method of surveying where lines are measured in series to create a framework.' },
+            { term: 'Triangulation', letter: 'T', def: 'Surveying by forming triangles and measuring angles.' },
+            { term: 'Tribrach', letter: 'T', def: 'The three-armed base of a surveying instrument that mounts to the tripod.' },
+            { term: 'Trilateration', letter: 'T', def: 'Determining position by measuring distances (used in GPS).' },
+            { term: 'Tripod', letter: 'T', def: 'A three-legged stand used to support a surveying instrument.' },
+            { term: 'Turning Point', letter: 'T', def: 'A temporary point used in leveling where both foresight and backsight are taken.' },
+
+            // U
+            { term: 'Undulation', letter: 'U', def: 'The separation between the geoid and the ellipsoid.' },
+            { term: 'USGS', letter: 'U', def: 'United States Geological Survey.' },
+            { term: 'UTM', letter: 'U', def: 'Universal Transverse Mercator coordinate system.' },
+
+            // V
+            { term: 'Vector', letter: 'V', def: 'A quantity having both magnitude and direction (e.g., a GPS baseline).' },
+            { term: 'Vernier', letter: 'V', def: 'A short scale used to read fractional parts of a graduated scale.' },
+            { term: 'Vertical Curve', letter: 'V', def: 'A parabolic curve used to connect two different grades on a road.' },
+            { term: 'Vertical Datum', letter: 'V', def: 'A surface to which elevations are referred (e.g., NAVD88).' },
+
+            // W
+            { term: 'WGS84', letter: 'W', def: 'World Geodetic System 1984; the reference frame for GPS.' },
+            { term: 'Witness Corner', letter: 'W', def: 'A monument set near a corner that cannot be marked directly (e.g., in a river).' },
+            { term: 'Waypoint', letter: 'W', def: 'A stored coordinate in a navigation or mapping system used as a reference or destination.' },
+
+            // X
+            { term: 'X-Coordinate', letter: 'X', def: 'The east-west value in a Cartesian coordinate system (Easting).' },
+            { term: 'X-Section', letter: 'X', def: 'Abbreviation for Cross Section.' },
+            { term: 'XYZ Coordinates', letter: 'X', def: 'Cartesian coordinates describing a point in three-dimensional space.' },
+
+            // Y
+            { term: 'Y-Coordinate', letter: 'Y', def: 'The north-south value in a Cartesian coordinate system (Northing).' },
+            { term: 'Yaw', letter: 'Y', def: 'Rotation about the vertical axis.' },
+            { term: 'Yield Line', letter: 'Y', def: 'In pavement design, an idealized line where cracking or rotation is expected under load.' },
+
+            // Z
+            { term: 'Zenith', letter: 'Z', def: 'The point on the celestial sphere directly above the observer.' },
+            { term: 'Zenith Angle', letter: 'Z', def: 'An angle measured from the zenith (vertical) down to the target.' },
+            { term: 'Zero', letter: 'Z', def: 'To set an instrument reading to zero (indexing).' },
+            { term: 'Zone', letter: 'Z', def: 'An area within a coordinate system having specific parameters (e.g., State Plane Zone).' }
+        ];
+
+        // Additional extended terms to further build out A–Z coverage
+        const EXTRA_SEED_DATA = [
+            // A
+            { term: 'Access Easement', letter: 'A', def: 'An easement granted for ingress and egress across another parcel.', ex: 'A 20-foot access easement was dedicated along the south line for a shared driveway.' },
+            { term: 'Adjustment Loop', letter: 'A', def: 'A closed figure of observations used to test and distribute survey misclosure.', ex: 'The four-point adjustment loop revealed a small angular misclosure that was balanced by least squares.' },
+
+            // B
+            { term: 'Baseline (GPS)', letter: 'B', def: 'The 3D vector between two GNSS antennas derived from phase measurements.', ex: 'A short, well-observed baseline improves ambiguity resolution in RTK networks.' },
+            { term: 'Buffer', letter: 'B', def: 'A zone created at a specified distance around a feature in GIS or mapping.', ex: 'A 50-foot buffer was created around the wetland boundary for regulatory review.' },
+
+            // C
+            { term: 'Coordinate Geometry (COGO)', letter: 'C', def: 'The computational methods used to calculate bearings, distances, and coordinates from survey data.', ex: 'COGO workflows are used to reconstruct record plats and right-of-way lines.' },
+            { term: 'Control Network', letter: 'C', def: 'An interrelated system of control points that provides a framework for detailed surveys.', ex: 'The control network tied four existing NGS marks into the project datum.' },
+
+            // D
+            { term: 'Digital Elevation Model (DEM)', letter: 'D', def: 'A raster representation of bare-earth elevations at regular grid intervals.', ex: 'The DEM was derived from classified LiDAR ground points.' },
+            { term: 'Differential Correction', letter: 'D', def: 'GNSS corrections computed at a known location and applied to rover observations to reduce error.', ex: 'Coast Guard beacons historically broadcasted differential corrections for marine navigation.' },
+
+            // E
+            { term: 'Ellipsoid Height', letter: 'E', def: 'The height of a point measured along the normal to the reference ellipsoid.', ex: 'GNSS receivers natively output ellipsoid height, which must be converted to orthometric height using a geoid model.' },
+            { term: 'Error Propagation', letter: 'E', def: 'The manner in which measurement uncertainties affect computed results.', ex: 'Long traverse legs can amplify error propagation if not balanced with checks.' },
+
+            // F
+            { term: 'Footing', letter: 'F', def: 'The portion of a foundation that distributes structural load to the soil.', ex: 'Construction staking often requires offsetting building corners from footing lines.' },
+            { term: 'Friction Angle', letter: 'F', def: 'The angle that describes shear strength of soils due to internal friction.', ex: 'The friction angle influenced the design of the retaining wall and its geotechnical survey.' },
+
+            // G
+            { term: 'Ground Distance', letter: 'G', def: 'The true distance measured on the topographic surface, before reduction to grid.', ex: 'Total station measurements are collected as slope or ground distance and then reduced to grid.' },
+            { term: 'Grid Distance', letter: 'G', def: 'Distance between points after projection to the mapping grid surface.', ex: 'State plane coordinates require converting ground distance to grid distance using a combined scale factor.' },
+
+            // H
+            { term: 'Horizontal Datum', letter: 'H', def: 'A reference surface and origin defining the positions of points in a horizontal coordinate system.', ex: 'NAD83(2011) is a modern horizontal datum used in North America.' },
+            { term: 'Hydraulic Grade Line', letter: 'H', def: 'A profile representing the elevation of hydraulic energy in a flowing system.', ex: 'Surveyed inverts were used to verify the hydraulic grade line for the storm network.' },
+
+            // I
+            { term: 'Instrument Constant', letter: 'I', def: 'A value used to correct systematic errors associated with a measuring instrument.', ex: 'The EDM instrument constant was applied to all measured distances before adjustment.' },
+            { term: 'Interval', letter: 'I', def: 'The spacing between contours, cross sections, or other regularly repeated measurements.', ex: 'A 1-foot contour interval was specified for the topo survey.' },
+
+            // J
+            { term: 'Joint Ownership', letter: 'J', def: 'Ownership of the same parcel by two or more parties with undivided interests.', ex: 'The deed described joint ownership with rights of survivorship between the partners.' },
+
+            // K
+            { term: 'K-Factor', letter: 'K', def: 'A coefficient used to describe effective earth curvature in refraction models for line-of-sight work.', ex: 'A K-factor of 0.13 is often assumed for long-range total station observations.' },
+
+            // L
+            { term: 'Local Coordinate System', letter: 'L', def: 'A project-specific coordinate frame not directly tied to a geodetic datum.', ex: 'The building addition was staked using a local coordinate system translated from state plane.' },
+            { term: 'Line of Occupation', letter: 'L', def: 'The physical line evidenced by fences, walls, or improvements that may or may not coincide with the record boundary.', ex: 'The old fence line showed a long-standing line of occupation that conflicted with the deed calls.' },
+
+            // M
+            { term: 'Mean High Water (MHW)', letter: 'M', def: 'The average of all high tides over a defined period, used as a tidal datum.', ex: 'Coastal boundaries are often defined with reference to mean high water.' },
+            { term: 'Model Space', letter: 'M', def: 'The environment in CAD where objects are drawn at full scale.', ex: 'Survey linework is typically created in model space and then referenced into sheet layouts.' },
+
+            // N
+            { term: 'Network RTK', letter: 'N', def: 'An RTK method where corrections are derived from a network of reference stations rather than a single base.', ex: 'Network RTK reduced the need to set a dedicated project base station.' },
+            { term: 'Normal Section', letter: 'N', def: 'A cross section taken at right angles to the alignment of a roadway or pipeline.', ex: 'Normal sections were cut every 50 feet along the centerline for design.' },
+
+            // O
+            { term: 'Occupy', letter: 'O', def: 'To set up an instrument or GNSS receiver over a control point for observation.', ex: 'We will occupy three existing control points before beginning topo shots.' },
+            { term: 'Observation Window', letter: 'O', def: 'The time period over which GNSS data is collected for a particular station.', ex: 'A 2-hour observation window was used for static control points.' },
+
+            // P
+            { term: 'Parcel Fabric', letter: 'P', def: 'A GIS data model that manages parcels, boundaries, and legal record histories.', ex: 'The county maintains a parcel fabric that tracks subdivision lineage and boundary adjustments.' },
+            { term: 'Percent Slope', letter: 'P', def: 'The ratio of vertical rise to horizontal run, expressed as a percentage.', ex: 'ADA ramps are checked in the field for percent slope and cross slope.' },
+
+            // Q
+            { term: 'Quadrangle Map', letter: 'Q', def: 'A topographic map bounded by lines of latitude and longitude, typically produced by a national mapping agency.', ex: 'USGS 7.5-minute quadrangle maps are often used for preliminary site reconnaissance.' },
+
+            // R
+            { term: 'Radial Stakeout', letter: 'R', def: 'Staking method where points are set by distance and bearing from a single setup.', ex: 'Radial stakeout from a well-centered control point sped up curb layout.' },
+            { term: 'Redundancy', letter: 'R', def: 'Extra measurements or observations used to strengthen a survey and detect blunders.', ex: 'Angular redundancy allowed the crew to identify a misread backsight.' },
+
+            // S
+            { term: 'Session', letter: 'S', def: 'A continuous period of GNSS data collection treated as a single observation.', ex: 'Two independent sessions were collected on each control point for reliability.' },
+            { term: 'Split Line', letter: 'S', def: 'A boundary line that divides a larger parcel into smaller tracts.', ex: 'The new split line created two equal lots from the parent tract.' },
+
+            // T
+            { term: 'Temporary Benchmark (TBM)', letter: 'T', def: 'A stable point of assumed or transferred elevation used for short-term projects.', ex: 'The fire hydrant flange was used as a temporary benchmark during construction.' },
+            { term: 'Total Station Prism Constant', letter: 'T', def: 'A correction applied in the EDM to account for the optical path within the prism.', ex: 'Using the wrong prism constant can introduce significant distance bias.' },
+
+            // U
+            { term: 'Urban Grid', letter: 'U', def: 'A local coordinate framework used in dense city environments, often tied to building lines or control monuments.', ex: 'The urban grid was historically defined by a network of brass caps set in the sidewalks.' },
+
+            // V
+            { term: 'Vertical Control', letter: 'V', def: 'Control points established specifically to govern elevations across a project.', ex: 'Vertical control was carried through the site via differential leveling.' },
+
+            // W
+            { term: 'Waypoint', letter: 'W', def: 'A stored coordinate in a navigation or mapping system used as a reference or destination.', ex: 'Each photo location was stored as a waypoint in the handheld GPS.' },
+
+            // X
+            { term: 'XYZ Coordinates', letter: 'X', def: 'Cartesian coordinates describing a point in three-dimensional space.', ex: 'Laser scans are registered into a common XYZ coordinate space before modeling.' },
+
+            // Y
+            { term: 'Yield Line', letter: 'Y', def: 'In pavement design, an idealized line where cracking or rotation is expected under load.', ex: 'The structural engineer requested survey shots along the yield lines for slab monitoring.' },
+
+            // Z
+            { term: 'Zone Number', letter: 'Z', def: 'The numeric identifier for a strip of a projected coordinate system, such as a UTM or state plane zone.', ex: 'Project control was established in UTM Zone 17N to match existing GIS data.' }
+        ];
+
+        const ALL_SEED_DATA = [...SEED_DATA, ...EXTRA_SEED_DATA];
+
+        // Ensure every term has at least a simple example/context string
+        function ensureExamples(terms) {
+            (terms || []).forEach((t) => {
+                if (!t.ex || String(t.ex).trim().length === 0) {
+                    const baseDef = (t.def || '').split('.').shift();
+                    const safeDef = baseDef && baseDef.length > 0 ? baseDef : 'this concept in practice';
+                    t.ex = `In the field, surveyors reference "${t.term}" when working with ${safeDef.toLowerCase()}.`;
+                }
+            });
+        }
+
+        // Build a hand-drawn style illustration URL for a given term
+        function generateImageUrlForTerm(term) {
+            const prompt = encodeURIComponent(
+                `hand drawn illustration of ${term} in land surveying context, artist is a licensed professional land surveyor and graduate art student, monochrome technical sketch style`
+            );
+            // The old illustration service (images.websim.ai/v1/illustration) is gone, so there is no generated image.
+            return '';
+        }
+        // A stored image only counts if it isn't one of the dead illustration links.
+        const realImage = (t) => (t && t.image_url && !String(t.image_url).includes('images.websim.ai/v1/illustration')) ? t.image_url : '';
+
+        // --- App Logic ---
+        let allTerms = [];
+        let currentLetter = 'A';
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+        const sidebarGrid = document.getElementById('sidebar-grid');
+        const sectionsContainer = document.getElementById('sections-container');
+        const searchInput = document.getElementById('search-input');
+        const searchMeta = document.getElementById('search-meta');
+        const alphabetIndexInner = document.getElementById('alphabet-index-inner');
+
+        // Sidebar logic
+        window.toggleSidebar = () => {
+            const isOpen = sidebar.classList.contains('open');
+            if (isOpen) {
+                sidebar.classList.remove('open');
+                backdrop.classList.remove('open');
+            } else {
+                sidebar.classList.add('open');
+                backdrop.classList.add('open');
+            }
+        };
+
+        async function init() {
+            // Populate Sidebar Grid with letters A-Z (pop-out index)
+            const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+            sidebarGrid.innerHTML = alphabet.map(l => 
+                `<button onclick="filter('${l}'); toggleSidebar();" class="letter-btn w-full aspect-square flex items-center justify-center border border-gray-800 rounded bg-gray-900/50 hover:bg-tech-blue hover:text-black hover:border-tech-blue transition-all font-mono font-bold text-gray-400" id="btn-${l}">
+                    ${l}
+                </button>`
+            ).join('');
+
+            // Build top A–Z index
+            alphabetIndexInner.innerHTML = alphabet.map(l => `
+                <button
+                    type="button"
+                    class="alpha-chip"
+                    data-letter="${l}"
+                    onclick="filter('${l}')"
+                    id="alpha-${l}"
+                >
+                    ${l}
+                </button>
+            `).join('');
+
+            // Load Data
+            try {
+                // The built-in list lives in this page; the shared collection only adds or refines terms.
+                // One entry per term name, so earlier duplicate seeding in the collection doesn't show twice.
+                const records = await room.collection('terms').getList();
+                const byTerm = new Map(ALL_SEED_DATA.map(t => [t.term.trim().toLowerCase(), { ...t }]));
+                for (const r of records) {
+                    if (!r || !r.term || !r.def) continue;
+                    const key = String(r.term).trim().toLowerCase();
+                    byTerm.set(key, { ...byTerm.get(key), ...r });
+                }
+                allTerms = [...byTerm.values()];
+            } catch (e) {
+                console.error("Offline mode", e);
+                allTerms = ALL_SEED_DATA;
+            }
+
+            // Ensure examples exist on all terms before rendering
+            ensureExamples(allTerms);
+
+            // Ensure every term has a hero-style image URL and persist to the realtime collection when possible
+            // (Generated term images were retired; see generateImageUrlForTerm.)
+
+            // Update stats
+            document.getElementById('stat-total').innerText = allTerms.length;
+
+            // sort terms
+            allTerms.sort((a,b) => a.term.localeCompare(b.term));
+
+            // Build all letter sections
+            buildSections();
+
+            // Wire up search
+            if (searchInput) {
+                searchInput.addEventListener('input', handleSearch);
+                // '/' focus shortcut
+                window.addEventListener('keydown', (e) => {
+                    if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+                        e.preventDefault();
+                        searchInput.focus();
+                    }
+                });
+            }
+
+            // Check URL Hash for deep linking
+            const hash = decodeURIComponent(window.location.hash.substring(1));
+            if (hash) {
+                if (hash.length === 1 && alphabet.includes(hash.toUpperCase())) {
+                    filter(hash.toUpperCase());
+                } else {
+                    // Find term
+                    const found = allTerms.find(t => t.term.toLowerCase() === hash.toLowerCase());
+                    if (found) {
+                        filter(found.letter);
+                        openModal(found);
+                    } else {
+                        filter('A');
+                    }
+                }
+            } else {
+                filter('A');
+            }
+        }
+
+        function buildSections() {
+            const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+            const grouped = {};
+            alphabet.forEach(l => grouped[l] = []);
+            allTerms.forEach(t => {
+                const l = (t.letter || t.term.charAt(0)).toUpperCase();
+                if (!grouped[l]) grouped[l] = [];
+                grouped[l].push(t);
+            });
+
+            const parts = [];
+            alphabet.forEach(letter => {
+                const items = grouped[letter] || [];
+                const hasItems = items.length > 0;
+                parts.push(`
+                    <section id="section-${letter}" class="scroll-mt-24">
+                        <div class="flex items-baseline justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <h3 class="text-2xl font-mono font-bold text-white">${letter}</h3>
+                                <span class="text-[10px] font-mono text-gray-500 uppercase tracking-widest">${items.length} term${items.length === 1 ? '' : 's'}</span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                            ${hasItems ? items.map(t => termCardHTML(t)).join('') : emptyLetterHTML(letter)}
+                        </div>
+                    </section>
+                `);
+            });
+
+            sectionsContainer.innerHTML = parts.join('');
+        }
+
+        function termCardHTML(t) {
+            const safeId = t.id ? String(t.id).replace(/"/g, '&quot;') : t.term.replace(/"/g, '&quot;');
+            const exHtml = t.ex ? `<div class="mt-4 pt-3 border-t border-gray-800/50 text-[10px] text-gray-500 font-mono italic">"${t.ex}"</div>` : '';
+            const searchBlob = `${t.term || ''} ${t.def || ''} ${t.ex || ''}`.toLowerCase().replace(/"/g, '&quot;');
+            const downloadId = safeId;
+            return `
+                <div
+                    onclick="window.openModalById('${safeId}')"
+                    class="term-card glass-panel p-6 rounded-lg cursor-pointer transition-all border border-gray-800/50 group flex flex-col h-full"
+                    data-letter="${t.letter}"
+                    data-search="${searchBlob}"
+                >
+                    <div class="flex justify-between items-start mb-3 gap-2">
+                        <div class="flex-1 min-w-0">
+                            <h3 class="text-xl font-bold font-mono text-white group-hover:text-tech-blue transition-colors break-words">${t.term}</h3>
+                        </div>
+                        <div class="flex flex-col items-end gap-1 shrink-0">
+                            <span class="text-[9px] font-mono text-gray-600 border border-gray-800 px-1 rounded bg-black ml-1 shrink-0">REF-${t.letter}</span>
+                            ${realImage(t) ? '' : '<!--'}<button
+                                type="button"
+                                class="mt-1 text-[9px] font-mono uppercase tracking-widest px-1.5 py-0.5 rounded-full border border-gray-700 text-gray-400 hover:border-tech-gold hover:text-tech-gold bg-black/40"
+                                onclick="event.stopPropagation(); window.downloadTermImageById('${downloadId}')"
+                                title="Download hero image as PNG"
+                            >
+                                PNG
+                            </button>${realImage(t) ? '' : '-->'}
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light leading-relaxed flex-grow">${t.def}</p>
+                    ${exHtml}
+                </div>
+            `;
+        }
+
+        function emptyLetterHTML(letter) {
+            return `
+                <div class="col-span-full py-10 flex flex-col items-center justify-center border border-dashed border-gray-800 rounded-lg">
+                    <p class="text-gray-500 font-mono mb-3 text-sm">No terms defined for '${letter}' yet.</p>
+                    <button onclick="openAddModal()" class="px-5 py-2 bg-gray-900 border border-tech-blue/50 text-tech-blue rounded hover:bg-tech-blue hover:text-black transition-all font-mono text-xs uppercase">Add Term</button>
+                </div>
+            `;
+        }
+
+        function handleSearch() {
+            const q = (searchInput.value || '').toLowerCase().trim();
+            const cards = document.querySelectorAll('.term-card');
+            let visible = 0;
+
+            cards.forEach(card => {
+                const blob = card.getAttribute('data-search') || '';
+                if (!q || blob.includes(q)) {
+                    card.classList.remove('hidden');
+                    visible++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            if (searchMeta) {
+                if (!q) {
+                    searchMeta.textContent = 'A–Z active';
+                } else {
+                    searchMeta.textContent = `${visible} match${visible === 1 ? '' : 'es'}`;
+                }
+            }
+        }
+
+        window.filter = (letter) => {
+            currentLetter = letter;
+
+            // Update sidebar buttons
+            document.querySelectorAll('.letter-btn').forEach(b => {
+                if (b.innerText === letter) {
+                    b.classList.add('active');
+                    b.classList.remove('text-gray-400', 'bg-gray-900/50');
+                } else {
+                    b.classList.remove('active');
+                    b.classList.add('text-gray-400', 'bg-gray-900/50');
+                }
+            });
+
+            // Update top index chips
+            document.querySelectorAll('.alpha-chip').forEach(chip => {
+                if (chip.getAttribute('data-letter') === letter) {
+                    chip.classList.add('active');
+                } else {
+                    chip.classList.remove('active');
+                }
+            });
+
+            document.getElementById('current-letter-display').innerText = letter;
+            document.getElementById('stat-current').innerText = letter;
+
+            const target = document.getElementById(`section-${letter}`);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+
+            // Update URL for sharing letter state
+            history.replaceState(null, null, `#${letter}`);
+        };
+
+        window.openModalById = (id) => {
+            // Try matching by id (coerce to string) then fall back to matching by term (decoded)
+            const byId = allTerms.find(x => typeof x.id !== 'undefined' && String(x.id) === String(id));
+            const decoded = decodeURIComponent(String(id || ''));
+            const byTerm = allTerms.find(x => String(x.term || '').toLowerCase() === String(id).toLowerCase() || String(x.term || '').toLowerCase() === decoded.toLowerCase());
+            const t = byId || byTerm;
+            if (t) openModal(t);
+        };
+
+        // Helper to upsert OG/meta tags when a term modal is opened
+        function upsertMetaTag(key, value, isProperty = true) {
+            if (!value) return;
+            const selector = isProperty ? `meta[property="${key}"]` : `meta[name="${key}"]`;
+            let tag = document.head.querySelector(selector);
+            if (!tag) {
+                tag = document.createElement('meta');
+                if (isProperty) tag.setAttribute('property', key);
+                else tag.setAttribute('name', key);
+                document.head.appendChild(tag);
+            }
+            tag.setAttribute('content', value);
+        }
+
+        // Persist generated image URLs back into the realtime collection when possible
+        async function persistImageUrlForTerm(term, url) {
+            try {
+                if (!room || !room.collection || !term || !term.id || !url) return;
+                if (typeof room.collection('terms').update === 'function') {
+                    await room.collection('terms').update(term.id, { image_url: url });
+                }
+            } catch (e) {
+                console.error('Unable to persist image_url for term', term.term, e);
+            }
+        }
+
+        // Globals for current modal state (used by share / download helpers)
+        window._currentModalImg = '';
+        window._currentModalTerm = '';
+        window._currentModalDef = '';
+
+        window.openModal = (t) => {
+            const modal = document.getElementById('term-modal');
+            const body = document.getElementById('modal-body');
+
+            // Ensure example text exists
+            if (!t.ex || String(t.ex).trim().length === 0) {
+                ensureExamples([t]);
+            }
+
+            // Generate or reuse a hand-drawn illustration URL and persist it
+            const imgUrl = realImage(t);
+            // Update global modal state for helpers
+            window._currentModalImg = imgUrl;
+            window._currentModalTerm = t.term;
+            window._currentModalDef = t.def;
+
+            const termUrl = `${window.location.origin}/dictionary.html#${encodeURIComponent(t.term)}`;
+
+            // Inject OG/meta tags for this term
+            const ogTitle = `${t.term} – Land Surveyor Dictionary | A to Zenith`;
+            const ogDescription = t.def || 'Land surveying term in the A to Zenith geodetic dictionary.';
+            upsertMetaTag('og:title', ogTitle, true);
+            upsertMetaTag('og:description', ogDescription, true);
+            if (imgUrl) upsertMetaTag('og:image', imgUrl, true);
+            upsertMetaTag('og:url', termUrl, true);
+            upsertMetaTag('description', ogDescription, false);
+            upsertMetaTag('twitter:card', 'summary_large_image', true);
+
+            body.innerHTML = `
+                <div class="relative h-48 md:h-64 bg-gray-900 overflow-hidden shrink-0">
+                    <img src="${imgUrl || '/bg_surface.webp'}" class="w-full h-full object-cover opacity-80" alt="">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] to-transparent"></div>
+                    <button onclick="closeModal()" class="absolute top-4 right-4 bg-black/50 backdrop-blur rounded-full p-2 text-white hover:bg-white hover:text-black transition-colors z-10">✕</button>
+                    <div class="absolute bottom-4 left-6">
+                        <h2 class="text-3xl md:text-5xl font-mono font-bold text-white text-shadow-lg">${t.term}</h2>
+                    </div>
+                </div>
+                <div class="p-6 md:p-8 overflow-y-auto">
+                    <div class="mb-6">
+                        <label class="text-xs font-mono text-tech-gold mb-1 block">DEFINITION</label>
+                        <p class="text-lg md:text-xl text-gray-200 leading-relaxed font-light border-l-2 border-gray-700 pl-4">${t.def}</p>
+                    </div>
+                    ${t.ex ? `
+                    <div class="bg-gray-900/50 p-4 rounded border border-gray-800">
+                        <label class="text-[10px] font-mono text-gray-500 mb-1 block uppercase tracking-widest">Field Context</label>
+                        <p class="text-sm text-gray-400 font-mono">"${t.ex}"</p>
+                    </div>` : ''}
+                    
+                    <div class="mt-8 pt-6 border-t border-gray-800 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <a href="${termUrl}" class="text-xs font-mono text-tech-blue hover:underline flex items-center gap-2">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                                Share Anchor
+                            </a>
+                            <button onclick="window.shareTerm('twitter')" class="text-[10px] font-mono uppercase tracking-widest px-2 py-1 rounded-full border border-gray-700 text-gray-300 hover:border-tech-blue hover:text-tech-blue transition-colors">
+                                Share Twitter
+                            </button>
+                            <button onclick="window.shareTerm('linkedin')" class="text-[10px] font-mono uppercase tracking-widest px-2 py-1 rounded-full border border-gray-700 text-gray-300 hover:border-tech-blue hover:text-tech-blue transition-colors">
+                                Share LinkedIn
+                            </button>
+                            <button onclick="window.shareTerm('facebook')" class="text-[10px] font-mono uppercase tracking-widest px-2 py-1 rounded-full border border-gray-700 text-gray-300 hover:border-tech-blue hover:text-tech-blue transition-colors">
+                                Share Facebook
+                            </button>
+                            ${imgUrl ? '' : '<!--'}<button onclick="window.downloadTermImage()" class="text-[10px] font-mono uppercase tracking-widest px-2 py-1 rounded-full border border-tech-gold text-tech-gold hover:bg-tech-gold hover:text-black transition-colors">
+                                Download Image
+                            </button>${imgUrl ? '' : '-->'}
+                        </div>
+                        <span class="text-[10px] text-gray-600 font-mono text-right">ID: ${t.id || 'STATIC'}</span>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+            // Small timeout for transition
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                document.getElementById('modal-panel').classList.remove('scale-95');
+                document.getElementById('modal-panel').classList.add('scale-100');
+            }, 10);
+            
+            history.replaceState(null, null, `#${encodeURIComponent(t.term)}`);
+        };
+
+        window.closeModal = () => {
+            const modal = document.getElementById('term-modal');
+            modal.classList.add('opacity-0');
+            document.getElementById('modal-panel').classList.remove('scale-100');
+            document.getElementById('modal-panel').classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                // revert hash to letter
+                history.replaceState(null, null, `#${currentLetter}`);
+            }, 300);
+        };
+
+        // Social share helper using intent URLs
+        window.shareTerm = (network) => {
+            const term = window._currentModalTerm || '';
+            const def = window._currentModalDef || '';
+            const url = `${window.location.origin}/dictionary.html#${encodeURIComponent(term)}`;
+            const encodedUrl = encodeURIComponent(url);
+            const text = encodeURIComponent(`${term} – ${def}`);
+            let shareUrl = '';
+
+            if (network === 'twitter') {
+                shareUrl = `https://twitter.com/intent/tweet?text=${text}&url=${encodedUrl}`;
+            } else if (network === 'linkedin') {
+                shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
+            } else if (network === 'facebook') {
+                shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+            }
+
+            if (shareUrl) {
+                window.open(shareUrl, '_blank', 'noopener,noreferrer');
+            }
+        };
+
+        // Helper to trigger a PNG download for a specific term from cards or elsewhere
+        window.downloadTermImageById = (id) => {
+            const byId = allTerms.find(x => typeof x.id !== 'undefined' && String(x.id) === String(id));
+            const decoded = decodeURIComponent(String(id || ''));
+            const byTerm = allTerms.find(
+                x =>
+                    String(x.term || '').toLowerCase() === String(id).toLowerCase() ||
+                    String(x.term || '').toLowerCase() === decoded.toLowerCase()
+            );
+            const t = byId || byTerm;
+            if (!t) return;
+
+            // Ensure image URL is present
+            const imgUrl = realImage(t);
+            if (!imgUrl) return;
+
+            window._currentModalImg = imgUrl;
+            window._currentModalTerm = t.term;
+            window._currentModalDef = t.def;
+            window.downloadTermImage();
+        };
+
+        // Download the current term image with an A to Zenith watermark
+        window.downloadTermImage = async () => {
+            try {
+                const imgUrl = window._currentModalImg;
+                const term = window._currentModalTerm || 'term';
+                if (!imgUrl) return;
+
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.src = imgUrl;
+
+                await new Promise((resolve, reject) => {
+                    img.onload = resolve;
+                    img.onerror = reject;
+                });
+
+                const canvas = document.createElement('canvas');
+                canvas.width = img.naturalWidth || 1200;
+                canvas.height = img.naturalHeight || 800;
+                const ctx = canvas.getContext('2d');
+
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                // Watermark text
+                const watermarkText = 'A to Zenith';
+                ctx.font = `${Math.floor(canvas.width * 0.03)}px "Space Grotesk", monospace`;
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'bottom';
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.6)';
+                const padding = canvas.width * 0.02;
+                const metrics = ctx.measureText(watermarkText);
+                const height = metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent;
+
+                ctx.fillRect(
+                    canvas.width - metrics.width - padding * 1.5,
+                    canvas.height - height - padding * 1.5,
+                    metrics.width + padding * 1.5,
+                    height + padding * 1.5
+                );
+
+                ctx.fillStyle = '#facc15';
+                ctx.fillText(watermarkText, canvas.width - padding * 0.75, canvas.height - padding * 0.75);
+
+                const link = document.createElement('a');
+                link.href = canvas.toDataURL('image/png');
+                link.download = `${term.replace(/\s+/g, '_')}_atozenith.png`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            } catch (e) {
+                console.error('Unable to download term image', e);
+            }
+        };
+
+        // Add Modal Logic
+        window.openAddModal = () => document.getElementById('add-modal').classList.remove('hidden');
+        window.closeAddModal = () => document.getElementById('add-modal').classList.add('hidden');
+
+        document.getElementById('add-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const term = document.getElementById('new-term').value;
+            const def = document.getElementById('new-def').value;
+            const ex = document.getElementById('new-ex').value;
+            const letter = term.charAt(0).toUpperCase();
+
+            // Simple "Save Forever" logic via WebsimSocket
+            try {
+                const newRec = await room.collection('terms').create({
+                    term, def, ex, letter
+                });
+                allTerms.push(newRec);
+                // re-sort
+                allTerms.sort((a,b) => a.term.localeCompare(b.term));
+                
+                closeAddModal();
+                filter(letter);
+                // clear form
+                e.target.reset();
+            } catch (err) {
+                alert('Error saving term. Try again.');
+            }
+        });
+
+        // Ensure DOM fully loaded before initializing (fix race conditions on some platforms)
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            setTimeout(init, 10);
+        } else {
+            window.addEventListener('DOMContentLoaded', init);
+        }
+    </script>
+    <script type="module" src="/js/corner-button.js"></script>
+    <script type="module" src="/js/traffic-beacon.js"></script>
+</body>
+</html>

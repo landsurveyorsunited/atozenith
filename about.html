@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>A to Zenith | About</title>
+    <meta name="description" content="Why A to Zenith exists: an interactive look at geodetic control and land surveying, from the stake in the ground to the satellites overhead, for surveyors and the public.">
+    <link rel="canonical" href="https://landsurveyors.on.websim.com/about.html">
+    <meta name="theme-color" content="#000000">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/tailwind.css">
+    <script src="https://howard.on.websim.com/walkthrough-bridge.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <div class="relative h-[40vh] w-full overflow-hidden flex items-end">
+        <div class="absolute inset-0">
+            <img src="bg_edge.png" class="w-full h-full object-cover opacity-60" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+        </div>
+        <div class="relative z-10 p-8 max-w-7xl mx-auto w-full mb-8">
+             <h1 class="text-3xl md:text-5xl font-mono font-bold text-white mb-2">About <span class="text-tech-blue">Zenith</span></h1>
+             <p class="text-gray-300 font-mono text-sm max-w-xl">The vertical axis of the geospatial world.</p>
+        </div>
+    </div>
+
+    <main class="flex-grow p-6 md:p-12 fade-in max-w-7xl mx-auto w-full pb-32">
+        <div class="prose prose-invert max-w-none">
+            <h2 class="font-mono text-2xl text-tech-blue mb-4">Our Mission</h2>
+            <p class="text-gray-300 mb-8 leading-relaxed max-w-3xl">
+                A to Zenith is dedicated to visualizing the invisible infrastructure that supports modern civilization. From the physical stakes in the ground to the satellites orbiting 20,000 kilometers above, we provide an interactive window into the world of geodetic control and land surveying.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+                <div class="bg-gray-900/50 p-8 rounded border border-gray-800">
+                    <h3 class="font-bold text-xl mb-2 font-mono">For Surveyors</h3>
+                    <p class="text-gray-400 text-sm">Tools, community, and education to advance the profession and connect practitioners globally.</p>
+                </div>
+                <div class="bg-gray-900/50 p-8 rounded border border-gray-800">
+                    <h3 class="font-bold text-xl mb-2 font-mono">For The Public</h3>
+                    <p class="text-gray-400 text-sm">Understanding the "why" and "how" behind property boundaries, construction layout, and GPS.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Horizontal Project Slider -->
+        <section class="mt-16">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="font-mono text-xl md:text-2xl text-tech-blue">A to Zenith Projects</h2>
+                <span class="text-[10px] font-mono text-gray-500 uppercase tracking-widest">Interactive modules</span>
+            </div>
+            <p class="text-gray-400 text-sm mb-4 max-w-3xl">
+                Explore a few of the live experiences that make up the A to Zenith stack. Each project opens in-place so you can jump in and then drop back to the About page without losing your place.
+            </p>
+
+            <div class="relative">
+                <div class="flex gap-4 overflow-x-auto pb-4 -mx-2 px-2 md:px-0 no-scrollbar">
+                    <!-- Project 1 -->
+                    <button
+                        type="button"
+                        class="flex-shrink-0 w-72 md:w-80 bg-gray-900/60 border border-gray-800 rounded-xl overflow-hidden hover:border-tech-blue transition-all group text-left"
+                        onclick="openProject('Systemic Realities', 'https://land-surveying-first-day-systemic-realities--atozenith.on.websim.com/')"
+                    >
+                        <div class="h-40 bg-black overflow-hidden relative">
+                            <img src="thumb_systemic_realities.webp" alt="Systemic Realities" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                            <div class="absolute top-2 left-2 px-2 py-1 rounded-full bg-black/70 border border-gray-700 text-[10px] font-mono text-tech-blue uppercase tracking-widest">
+                                Module 01
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-mono font-bold text-white text-sm md:text-base mb-1">Systemic Realities</h3>
+                            <p class="text-[11px] md:text-xs text-gray-400 mb-3">
+                                A first‑day construction site simulator focused on control, chaos, and vertical risk.
+                            </p>
+                            <div class="flex items-center justify-between text-[10px] font-mono text-gray-500">
+                                <span class="flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-yellow-500 animate-pulse"></span>
+                                    LIVE SIM
+                                </span>
+                                <span class="text-tech-blue group-hover:underline">Open</span>
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Project 2 -->
+                    <button
+                        type="button"
+                        class="flex-shrink-0 w-72 md:w-80 bg-gray-900/60 border border-gray-800 rounded-xl overflow-hidden hover:border-tech-blue transition-all group text-left"
+                        onclick="openProject('Field Friction', 'https://hard-way-learned-land-surveying-first-principles-f--atozenith.on.websim.com/')"
+                    >
+                        <div class="h-40 bg-black overflow-hidden relative">
+                            <img src="thumb_field_friction.webp" alt="Field Friction" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                            <div class="absolute top-2 left-2 px-2 py-1 rounded-full bg-black/70 border border-gray-700 text-[10px] font-mono text-tech-blue uppercase tracking-widest">
+                                Module 02
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-mono font-bold text-white text-sm md:text-base mb-1">Field Friction</h3>
+                            <p class="text-[11px] md:text-xs text-gray-400 mb-3">
+                                Dense brush, bad access, and first‑principles decision making under pressure.
+                            </p>
+                            <div class="flex items-center justify-between text-[10px] font-mono text-gray-500">
+                                <span class="flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                                    INTERACTIVE
+                                </span>
+                                <span class="text-tech-blue group-hover:underline">Open</span>
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Project 3 -->
+                    <button
+                        type="button"
+                        class="flex-shrink-0 w-72 md:w-80 bg-gray-900/60 border border-gray-800 rounded-xl overflow-hidden hover:border-tech-blue transition-all group text-left"
+                        onclick="openProject('Hard Way Learned', 'https://hard-way-learned-interactive-course--atozenith.on.websim.com/')"
+                    >
+                        <div class="h-40 bg-black overflow-hidden relative">
+                            <img src="thumb_hard_way.webp" alt="Hard Way Learned" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                            <div class="absolute top-2 left-2 px-2 py-1 rounded-full bg-black/70 border border-gray-700 text-[10px] font-mono text-tech-blue uppercase tracking-widest">
+                                Module 03
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-mono font-bold text-white text-sm md:text-base mb-1">Hard Way Learned</h3>
+                            <p class="text-[11px] md:text-xs text-gray-400 mb-3">
+                                A stitched narrative of real‑world mistakes you can experience safely on screen.
+                            </p>
+                            <div class="flex items-center justify-between text-[10px] font-mono text-gray-500">
+                                <span class="flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                                    CASE STUDY
+                                </span>
+                                <span class="text-tech-blue group-hover:underline">Open</span>
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Project 4 -->
+                    <button
+                        type="button"
+                        class="flex-shrink-0 w-72 md:w-80 bg-gray-900/60 border border-gray-800 rounded-xl overflow-hidden hover:border-tech-blue transition-all group text-left"
+                        onclick="openProject('Terrestrial Friction', 'https://hard-way-learned-terrestrial-friction--atozenith.on.websim.com/')"
+                    >
+                        <div class="h-40 bg-black overflow-hidden relative">
+                            <img src="thumb_terrestrial_friction.webp" alt="Terrestrial Friction" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+                            <div class="absolute top-2 left-2 px-2 py-1 rounded-full bg-black/70 border border-gray-700 text-[10px] font-mono text-tech-blue uppercase tracking-widest">
+                                Module 04
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-mono font-bold text-white text-sm md:text-base mb-1">Terrestrial Friction</h3>
+                            <p class="text-[11px] md:text-xs text-gray-400 mb-3">
+                                Extreme terrain, load, and fatigue — the physics side of boots‑on‑ground surveying.
+                            </p>
+                            <div class="flex items-center justify-between text-[10px] font-mono text-gray-500">
+                                <span class="flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>
+                                    PHYSICS
+                                </span>
+                                <span class="text-tech-blue group-hover:underline">Open</span>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Iframe Modal -->
+        <div id="project-modal" class="fixed inset-0 z-[60] bg-black/90 backdrop-blur-md hidden">
+            <div class="absolute inset-0 flex items-center justify-center p-0 md:p-4">
+                <div class="w-full h-full md:max-w-6xl md:h-[90vh] bg-gray-950 border border-gray-800 rounded-none md:rounded-xl overflow-hidden shadow-2xl flex flex-col">
+                    <div class="flex items-center justify-between px-4 py-3 border-b border-gray-800 bg-black/80">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2 h-2 rounded-full bg-signal-green animate-pulse"></span>
+                            <h3 id="project-modal-title" class="font-mono text-xs md:text-sm text-gray-300 uppercase tracking-widest">Project</h3>
+                        </div>
+                        <button
+                            type="button"
+                            onclick="closeProject()"
+                            class="flex items-center gap-2 px-3 py-1 rounded-full border border-gray-700 text-[11px] font-mono uppercase tracking-widest text-gray-300 hover:border-red-500 hover:text-red-400 transition-all"
+                        >
+                            <span class="hidden md:inline">Close</span>
+                            <span>✕</span>
+                        </button>
+                    </div>
+                    <div class="flex-1 bg-black relative">
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
+                            <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-tech-blue"></div>
+                        </div>
+                        <iframe
+                            id="project-modal-iframe"
+                            src="about:blank"
+                            class="w-full h-full border-0 relative z-10"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen
+                        ></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            function openProject(title, url) {
+                var modal = document.getElementById('project-modal');
+                var iframe = document.getElementById('project-modal-iframe');
+                var heading = document.getElementById('project-modal-title');
+
+                heading.textContent = title;
+                iframe.src = url;
+                modal.classList.remove('hidden');
+            }
+
+            function closeProject() {
+                var modal = document.getElementById('project-modal');
+                var iframe = document.getElementById('project-modal-iframe');
+                modal.classList.add('hidden');
+                iframe.src = 'about:blank';
+            }
+        </script>
+    </main>
+
+    <!-- Bottom Nav Placeholder (Consistent across pages) -->
+    <div class="fixed bottom-0 left-0 w-full z-50 bg-black/90 backdrop-blur-lg border-t border-gray-800">
+        <div class="flex items-center justify-center gap-6 md:gap-12 py-4">
+            <a href="/" class="font-mono text-xs uppercase tracking-widest text-tech-blue">A to Zenith</a>
+            <a href="/community.html" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">Community</a>
+            <a href="/education.html" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">Education</a>
+            <a href="/surveyors.html" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">Surveyors</a>
+        </div>
+    </div>
+    <script type="module" src="/js/corner-button.js"></script>
+    <script type="module" src="/js/traffic-beacon.js"></script>
+</body>
+</html>

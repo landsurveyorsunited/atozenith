@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>A to Zenith | GCP Placement</title>
+    <meta name="description" content="Placing ground control points for drone photogrammetry: perimeter and interior distribution, independent checkpoints, target size versus GSD, measuring control on the deliverable datum and geoid, and diagnosing doming and edge drift.">
+    <link rel="canonical" href="https://landsurveyors.on.websim.com/guides/gcp-placement.html">
+    <meta name="theme-color" content="#000000">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/tailwind.css">
+    <link rel="stylesheet" href="/guides/guide.css">
+    <script src="https://howard.on.websim.com/walkthrough-bridge.js" defer></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "GCP Placement Strategy for Drone Photogrammetry",
+        "description": "Distributing and measuring ground control points and independent checkpoints for drone photogrammetry projects over 50 acres.",
+        "url": "https://landsurveyors.on.websim.com/guides/gcp-placement.html",
+        "inLanguage": "en",
+        "about": ["Ground control points", "Checkpoints", "Drone photogrammetry", "ASPRS Positional Accuracy Standards for Digital Geospatial Data"],
+        "isPartOf": { "@type": "WebSite", "name": "A to Zenith", "url": "https://landsurveyors.on.websim.com/" },
+        "citation": [
+            "https://www.asprs.org/",
+            "https://geodesy.noaa.gov/GEOID/",
+            "https://geodesy.noaa.gov/OPUS/"
+        ]
+    }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <div class="relative h-[40vh] w-full overflow-hidden flex items-end">
+        <div class="absolute inset-0">
+            <img src="/bg_drone.png" alt="" class="w-full h-full object-cover opacity-60" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+        </div>
+        <div class="relative z-10 p-8 max-w-7xl mx-auto w-full mb-8">
+            <div class="guide">
+                <a href="/guides.html" class="guide-back">&larr; Guides</a>
+                <div class="guide-kicker">Drone Survey</div>
+                <h1 class="guide-title">GCP Placement Strategy</h1>
+                <p class="guide-lede">Control the edges, support the middle, and hold back checkpoints you never let the software see.</p>
+            </div>
+        </div>
+    </div>
+
+    <main class="flex-grow p-6 md:p-12 fade-in max-w-7xl mx-auto w-full pb-32">
+        <article class="guide">
+
+            <h2>When you need ground control</h2>
+            <p>Any time a drone-derived surface or orthomosaic carries a survey accuracy statement, or will be compared to design, to prior topography, or to anything else on a real datum. RTK and PPK aircraft reduce how much control you need. They do not remove the need for <strong>checkpoints</strong>, because without independent checks you have no evidence of accuracy, only a report from the software that made the model.</p>
+            <p>This guide assumes a site of 50 acres or more, where edge drift and doming start to matter and a handful of corner targets won't hold the model.</p>
+
+            <h2>Distribution: perimeter first, then interior</h2>
+            <ul>
+                <li><strong>Perimeter.</strong> Put control at the corners and along the edges of the area you'll deliver. A photogrammetric block is weakest at its edges; control there pins the block down. Keep edge GCPs inside the flight boundary, where they're seen in many overlapping photos, not on the last strip.</li>
+                <li><strong>Interior.</strong> Add points through the middle to stop the block from bending. On long corridors, place pairs or staggered points along the length, not just at the ends.</li>
+                <li><strong>Elevation range.</strong> Put control at high and low spots: the pit floor and the spoil pile, the creek and the ridge. Control on one flat bench can't constrain a model that spans 40 feet of relief.</li>
+                <li><strong>Avoid clusters and straight lines.</strong> Points in a line leave the model free to tilt about that line.</li>
+            </ul>
+
+            <h3>Spacing, as general practice</h3>
+            <p>There is no single published number that fits every site. Common practice is to start from a minimum of about five well-distributed GCPs on a small block and add more as the site grows, with spacing tightened as the target accuracy gets stricter, the GSD gets coarser, or the terrain and texture get harder (low-texture fields, water, dense canopy). On larger sites, many crews space interior control on the order of several hundred feet; treat that as a starting point to be proven by your checkpoints, not a rule. If the checkpoints say you need more, you need more.</p>
+
+            <h2>Checkpoints are separate from control</h2>
+            <p>Checkpoints are targets you measure exactly like GCPs, then withhold from the processing. They are your independent test of accuracy. Rules worth keeping:</p>
+            <ul>
+                <li>Distribute them across the site, including the interior and edges, not just where it's convenient.</li>
+                <li>Never move a checkpoint into the control set to &ldquo;fix&rdquo; a bad result and then report the same accuracy test.</li>
+                <li>Report accuracy from the checkpoints, not from the GCP residuals. GCP residuals show how well the model fits the control; they say little about the points between.</li>
+            </ul>
+            <p>The <strong>ASPRS Positional Accuracy Standards for Digital Geospatial Data</strong> are the standard most clients and agencies reference for how to test and report accuracy. They set minimum checkpoint counts, distinguish non-vegetated from vegetated vertical accuracy, and describe how to report results as RMSE. Requirements changed between editions, so read the current edition from <a href="https://www.asprs.org/">ASPRS</a> before writing an accuracy statement.</p>
+
+            <h2>Target design and size</h2>
+            <ul>
+                <li><strong>High contrast, sharp center.</strong> A checkerboard or bold X on a contrasting background. The center must be unambiguous at the pixel level.</li>
+                <li><strong>Size from GSD.</strong> As general practice, make the target span well over ten pixels at your planned GSD so the center can be picked cleanly. At a 1 inch GSD, a target 1.5 to 2 feet across (roughly 18 to 24 pixels) is typical. Bigger helps when flying higher or in haze; too small and you'll be guessing at the center.</li>
+                <li><strong>Flat and secured.</strong> Pinned or weighted so wind can't lift or shift it. A target that moves between the shot and the flight is a bad GCP that looks good.</li>
+                <li><strong>Unique IDs.</strong> Number or shape-code targets so no one confuses GCP 7 with checkpoint 17 in the office.</li>
+                <li><strong>Painted marks</strong> work on pavement and are hard to disturb. Measure the exact center you'll click on.</li>
+            </ul>
+
+            <h2>Steps</h2>
+            <ol>
+                <li><strong>Set the accuracy target first.</strong> It drives GSD, overlap, control density and checkpoint count.</li>
+                <li><strong>Lay out the control plan</strong> on imagery: perimeter, interior, high and low, plus a separate checkpoint set.</li>
+                <li><strong>Establish project control</strong> tied to the datum you'll deliver on (for example via a static session and OPUS, or published control).</li>
+                <li><strong>Place and measure targets</strong> before the flight, with a photo of each target and the rod on it.</li>
+                <li><strong>Fly</strong> with enough overlap for the terrain; add cross-strips or oblique images on sites with relief.</li>
+                <li><strong>Process</strong> with GCPs only; mark target centers carefully in several images each.</li>
+                <li><strong>Test</strong> against the withheld checkpoints and report.</li>
+            </ol>
+
+            <h3>Measuring GCPs</h3>
+            <ul>
+                <li><strong>Method.</strong> RTK with a proper check routine, or static for the control that everything else hangs on. For RTK, observe each point twice with independent initializations, separated in time, and compare.</li>
+                <li><strong>Same datum, same geoid, same units as the deliverable.</strong> Horizontal datum and realization, epoch where it matters, vertical datum, geoid model, projection and units must all match the final product. Check which foot definition your state's coordinate system uses.</li>
+                <li><strong>Better than the product.</strong> Control should be measurably more accurate than the accuracy you plan to report.</li>
+                <li><strong>Base checks.</strong> Start and end every session on a known point. That catches a wrong base coordinate before it shifts the whole job.</li>
+            </ul>
+
+            <h2>Vertical accuracy expectations</h2>
+            <p>Expect vertical error to be larger than horizontal. With good control, good images and bare ground, vertical results within a small multiple of the GSD are commonly achieved, but that is a general observation, not a promise; your checkpoints are the only number that counts. Photogrammetry sees the top of whatever is there: grass, crops and brush raise the surface, which is why accuracy should be reported separately for non-vegetated and vegetated areas. Don't place checkpoints in tall grass and then call the error a model problem.</p>
+
+            <h2>Common failures</h2>
+            <ul>
+                <li><strong>Doming or bowling.</strong> The surface rises or sags toward the center while the edges fit. Usually a camera calibration problem from nadir-only, parallel flight lines with weak interior control. Fix with interior GCPs, cross-strips or obliques, and a sound camera model.</li>
+                <li><strong>Edge drift.</strong> Errors grow toward the boundary or past the last GCP. Control the full perimeter, and don't deliver outside the controlled area.</li>
+                <li><strong>Wrong geoid or vertical datum.</strong> A near-constant vertical offset at every checkpoint. Check that control, processing and deliverable all use the same geoid model, and that nothing mixed ellipsoid and orthometric heights.</li>
+                <li><strong>Units or projection mismatch.</strong> Scale or shift errors that grow with distance. Watch for feet versus meters and for the wrong foot definition.</li>
+                <li><strong>Misclicked target centers</strong> or swapped IDs. One GCP with a large residual is often a labeling error, not a model error.</li>
+                <li><strong>Disturbed targets</strong>, moved by wind, equipment or people between measurement and flight.</li>
+            </ul>
+
+            <h2>Field checklist</h2>
+            <ul class="checklist">
+                <li>Accuracy target and GSD written down before layout</li>
+                <li>GCPs on perimeter, interior, and high and low ground</li>
+                <li>Checkpoints chosen, labeled and kept out of processing</li>
+                <li>Targets sized for the GSD and secured</li>
+                <li>Datum, realization, geoid, projection and units confirmed against the deliverable</li>
+                <li>Base check on known point at start and end</li>
+                <li>Each point observed twice, independently</li>
+                <li>Photo of every target with rod in place</li>
+                <li>Targets checked undisturbed after the flight</li>
+            </ul>
+
+            <h2>How to check your result</h2>
+            <ul>
+                <li>Compute horizontal and vertical RMSE from the withheld checkpoints and compare to your target.</li>
+                <li>Plot the checkpoint residuals on the site map. Random scatter is good. A pattern (all high in the middle, growing at one edge, the same offset everywhere) points to doming, drift or a datum mismatch.</li>
+                <li>Compare a few field shots on hard surfaces, such as pavement or concrete, to the surface.</li>
+                <li>Report the method, checkpoint count, RMSE and datum information so someone else can judge the product.</li>
+            </ul>
+
+            <div class="guide-sources">
+                <h3>Sources</h3>
+                <ul>
+                    <li>ASPRS Positional Accuracy Standards for Digital Geospatial Data (current edition), via <a href="https://www.asprs.org/">asprs.org</a></li>
+                    <li><a href="https://geodesy.noaa.gov/GEOID/">NGS Geoid Models</a></li>
+                    <li><a href="https://geodesy.noaa.gov/OPUS/">NGS OPUS</a> for establishing project control</li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <!-- Bottom Nav -->
+    <div class="fixed bottom-0 left-0 w-full z-50 bg-black/90 backdrop-blur-lg border-t border-gray-800">
+        <!-- Sub Nav -->
+        <div class="flex justify-center gap-4 md:gap-8 py-2 border-b border-gray-800/50 bg-gray-900/50 overflow-x-auto">
+            <a href="/onboarding.html" class="font-mono text-[10px] uppercase tracking-wider text-gray-400 hover:text-white whitespace-nowrap px-2">Onboarding</a>
+            <a href="/guides.html" class="font-mono text-[10px] uppercase tracking-wider text-white whitespace-nowrap px-2">Guides</a>
+            <a href="/courses.html" class="font-mono text-[10px] uppercase tracking-wider text-gray-400 hover:text-white whitespace-nowrap px-2">Courses</a>
+        </div>
+        <!-- Main Nav -->
+        <div class="flex items-center justify-center gap-6 md:gap-12 py-4">
+            <a href="/" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">A to Zenith</a>
+            <a href="/community.html" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">Community</a>
+            <a href="/education.html" class="font-mono text-xs uppercase tracking-widest text-tech-blue">Education</a>
+            <a href="/surveyors.html" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">Surveyors</a>
+        </div>
+    </div>
+    <script type="module" src="/js/corner-button.js"></script>
+    <script type="module" src="/js/traffic-beacon.js"></script>
+</body>
+</html>

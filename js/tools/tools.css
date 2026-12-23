@@ -1,0 +1,51 @@
+/* Shared styles for /tools/*.html (kept here because tailwind.css is prebuilt). */
+.tool-back { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #9ca3af; margin-bottom: 12px; text-decoration: none; }
+.tool-back:hover { color: #00f0ff; }
+
+.tool-wrap { max-width: 880px; margin: 0 auto; display: grid; gap: 20px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tool-card { background: rgba(17, 24, 39, .6); border: 1px solid #1f2937; border-radius: 8px; padding: 20px; }
+.tool-card h2 { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #00f0ff; margin: 0 0 14px; font-weight: 600; }
+
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px 16px; }
+.tool-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.tool-field > span { font-size: 11px; color: #9ca3af; letter-spacing: .04em; }
+.tool-field small { font-size: 11px; color: #6b7280; min-height: 1em; }
+.tool-input, .tool-select {
+  width: 100%; box-sizing: border-box; background: #000; color: #fff; border: 1px solid #374151; border-radius: 6px;
+  padding: 9px 10px; font: inherit; font-size: 14px; outline: none;
+}
+.tool-input:focus, .tool-select:focus { border-color: #00f0ff; }
+.tool-input:disabled { opacity: .45; }
+.tool-input.bad { border-color: #f87171; }
+
+.tool-seg { display: inline-flex; border: 1px solid #374151; border-radius: 6px; overflow: hidden; }
+.tool-seg button { background: transparent; color: #9ca3af; border: 0; padding: 7px 12px; font: inherit; font-size: 12px; cursor: pointer; }
+.tool-seg button + button { border-left: 1px solid #374151; }
+.tool-seg button.on { background: #00f0ff; color: #000; }
+.tool-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 14px; }
+
+.tool-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.tool-stat { border: 1px solid #1f2937; border-radius: 6px; padding: 12px; background: #000; min-width: 0; }
+.tool-stat .k { font-size: 11px; color: #9ca3af; letter-spacing: .06em; text-transform: uppercase; }
+.tool-stat .v { font-size: 22px; color: #fff; margin-top: 4px; overflow-wrap: anywhere; }
+.tool-stat .v.gold { color: #f59e0b; }
+.tool-stat .s { font-size: 12px; color: #6b7280; margin-top: 3px; overflow-wrap: anywhere; }
+
+.tool-note { font-size: 12px; color: #6b7280; line-height: 1.55; margin: 12px 0 0; }
+.tool-note b { color: #9ca3af; font-weight: 500; }
+.tool-error { color: #f87171; font-size: 13px; margin-top: 10px; min-height: 1em; }
+
+.tool-btn { background: transparent; color: #00f0ff; border: 1px solid #00f0ff; border-radius: 6px; padding: 8px 14px; font: inherit; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.tool-btn:hover { background: #00f0ff; color: #000; }
+.tool-btn:disabled { opacity: .4; cursor: default; background: transparent; color: #00f0ff; }
+
+.tool-drop { display: block; border: 1px dashed #374151; border-radius: 8px; padding: 34px 16px; text-align: center; color: #9ca3af; cursor: pointer; font-size: 13px; transition: border-color .15s, background .15s; }
+.tool-drop:hover, .tool-drop.over { border-color: #00f0ff; background: rgba(0, 240, 255, .05); color: #fff; }
+.tool-drop input { display: none; }
+
+.tool-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tool-table th { text-align: left; color: #9ca3af; font-weight: 400; padding: 7px 12px 7px 0; vertical-align: top; white-space: nowrap; width: 1%; }
+.tool-table td { color: #fff; padding: 7px 0; overflow-wrap: anywhere; }
+.tool-table tr + tr { border-top: 1px solid #1f2937; }
+.tool-table .sys { color: #f59e0b; }
+.tool-hidden { display: none !important; }

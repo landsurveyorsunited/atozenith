@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>A to Zenith | Community</title>
+    <meta name="description" content="Where land surveyors connect: Land Surveyors United forums, mentorship, events and free field tools.">
+    <link rel="canonical" href="https://landsurveyors.on.websim.com/community.html">
+    <meta name="theme-color" content="#000000">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/tailwind.css">
+    <script src="https://howard.on.websim.com/walkthrough-bridge.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <main class="flex-grow p-6 md:p-12 fade-in max-w-7xl mx-auto w-full pt-20">
+        <!-- NEW HERO: global field crew photo -->
+        <div class="relative h-[52vh] w-full overflow-hidden rounded-lg mb-8">
+            <div class="absolute inset-0">
+                <img src="community_hero.webp" class="w-full h-full object-cover object-center" alt="Global Surveyors Hero" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+            </div>
+            <div class="relative z-10 p-8 max-w-7xl mx-auto w-full h-full flex items-end">
+                <div>
+                    <h1 class="text-4xl md:text-6xl font-mono font-bold text-white mb-2">Community<span class="text-tech-blue">.Hub</span></h1>
+                    <p class="text-gray-400 font-light text-lg max-w-2xl">Connect with geomatics professionals, share satellite data, and participate in the global control network.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top quick links -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <!-- Land Surveyors United card -->
+            <a href="/land-surveyors-united.html" class="group block bg-gray-900/50 border border-gray-800 p-6 rounded-lg hover:border-tech-blue transition-colors" title="Land Surveyors United">
+                <div class="h-40 rounded overflow-hidden mb-4">
+                    <img src="community_hero.webp" class="w-full h-full object-cover" alt="LSU Logo"/>
+                </div>
+                <h3 class="text-xl font-bold font-mono mb-2">Land Surveyors United</h3>
+                <p class="text-gray-400 text-sm">A global peer community for field techniques, troubleshooting, and collective experience sharing.</p>
+            </a>
+
+            <!-- Mentorship card -->
+            <button onclick="openModalWithProxy('/mentorship.html', 'Mentorship')" class="group block text-left bg-gray-900/50 border border-gray-800 p-6 rounded-lg hover:border-tech-blue transition-colors">
+                <div class="h-40 rounded overflow-hidden mb-4">
+                    <img src="bg_canopy.png" class="w-full h-full object-cover" alt="Mentorship"/>
+                </div>
+                <h3 class="text-xl font-bold font-mono mb-2">Mentorship</h3>
+                <p class="text-gray-400 text-sm">Find mentors, apply to mentor, and bridge classroom learning with field experience.</p>
+            </button>
+
+            <!-- Tools card -->
+            <button onclick="openModalWithProxy('/community-tools.html', 'Tools')" class="group block text-left bg-gray-900/50 border border-gray-800 p-6 rounded-lg hover:border-tech-blue transition-colors">
+                <div class="h-40 rounded overflow-hidden mb-4">
+                    <img src="bg_drone.png" class="w-full h-full object-cover" alt="Tools"/>
+                </div>
+                <h3 class="text-xl font-bold font-mono mb-2">Tools</h3>
+                <p class="text-gray-400 text-sm">Open-source utilities, calculators, and quick-launch modules for surveying workflows.</p>
+            </button>
+        </div>
+
+        <!-- Intro and continent hub grid -->
+        <div class="intro text-gray-300 mb-4">
+            Each local chapter hub has a dedicated forum for introducing yourself, a photos section for uploading photos from the field and a videos section for uploading videos from your phone. Join the Hub for your location then start a new discussion and introduce yourself! Organize meetups for sharing as groups or classrooms.
+        </div>
+
+        <div class="continent-grid" id="continentGrid"></div>
+
+        <div class="global-links mt-6">
+            <a href="https://landsurveyorsunited.com/forums/topics" class="global-link-card" onclick="openExternalProxy(event, 'https://landsurveyorsunited.com/forums/topics')">Global Forums</a>
+            <a href="https://landsurveyorsunited.com/video" class="global-link-card" onclick="openExternalProxy(event, 'https://landsurveyorsunited.com/video')">Community Videos</a>
+            <a href="https://landsurveyorsunited.com/photo" class="global-link-card" onclick="openExternalProxy(event, 'https://landsurveyorsunited.com/photo')">Surveying Photos</a>
+        </div>
+
+        <!-- Modal placeholder -->
+        <div id="iframeModal" class="hidden" aria-hidden="true"></div>
+
+        <script>
+            // Proxy prefix for iframe requests (public proxy)
+            const PROXY_PREFIX = 'https://corsproxy.io/?';
+
+            function openModalWithProxy(path, title) {
+                // path can be local route or external; if local, open as full page; if external, proxy
+                const url = path.startsWith('http') ? path : window.location.origin + path;
+                openIframe(PROXY_PREFIX + encodeURIComponent(url), title);
+            }
+
+            function openExternalProxy(e, url) {
+                e.preventDefault();
+                openIframe(PROXY_PREFIX + encodeURIComponent(url), 'External');
+            }
+
+            function openIframe(src, title) {
+                const container = document.getElementById('iframeModal');
+                container.innerHTML = '';
+                container.classList.remove('hidden');
+                container.style.position = 'fixed';
+                container.style.inset = '0';
+                container.style.zIndex = '9999';
+                container.style.display = 'flex';
+                container.style.alignItems = 'center';
+                container.style.justifyContent = 'center';
+                container.style.background = 'rgba(0,0,0,0.85)';
+                container.innerHTML = `
+                    <div style="position:relative;width:100%;max-width:1100px;height:85vh;border-radius:12px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,0.04)">
+                        <button class="modal-close" onclick="closeIframe()" style="position:absolute;right:14px;top:14px;z-index:20;background:rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.06);color:#fff;padding:8px 12px;border-radius:8px;">CLOSE</button>
+                        <iframe src="${src}" style="width:100%;height:100%;border:0;background:#000" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                `;
+            }
+
+            function closeIframe() {
+                const container = document.getElementById('iframeModal');
+                container.innerHTML = '';
+                container.classList.add('hidden');
+                container.style.display = 'none';
+            }
+        </script>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <a href="https://landsurveyorsunited.com/forums/topics" target="_blank" rel="noopener" class="block border border-gray-800 bg-gray-900/50 p-6 rounded-lg hover:border-tech-blue transition-colors group">
+                <div class="h-40 bg-gray-800 rounded mb-4 overflow-hidden relative">
+                    <div class="absolute inset-0 bg-blue-900/20 group-hover:bg-blue-900/40 transition-colors"></div>
+                    <div class="absolute bottom-2 left-2 font-mono text-xs text-tech-blue">LSU_FORUMS</div>
+                </div>
+                <h3 class="text-xl font-bold font-mono mb-2">Surveyor's Exchange ↗</h3>
+                <p class="text-gray-400 text-sm">Discuss equipment calibration, field challenges, and processing workflows in the Land Surveyors United forums.</p>
+            </a>
+
+            <a href="/events.html" class="block border border-gray-800 bg-gray-900/50 p-6 rounded-lg hover:border-tech-blue transition-colors group">
+                <div class="h-40 bg-gray-800 rounded mb-4 overflow-hidden relative">
+                     <div class="absolute inset-0 bg-green-900/20 group-hover:bg-green-900/40 transition-colors"></div>
+                     <div class="absolute bottom-2 left-2 font-mono text-xs text-signal-green">EVENTS</div>
+                </div>
+                <h3 class="text-xl font-bold font-mono mb-2">Events</h3>
+                <p class="text-gray-400 text-sm">Conferences, chapter meetings and webinars that surveyors have listed.</p>
+            </a>
+
+            <a href="/community-tools.html" class="block border border-gray-800 bg-gray-900/50 p-6 rounded-lg hover:border-tech-blue transition-colors group">
+                <div class="h-40 bg-gray-800 rounded mb-4 overflow-hidden relative">
+                     <div class="absolute inset-0 bg-purple-900/20 group-hover:bg-purple-900/40 transition-colors"></div>
+                     <div class="absolute bottom-2 left-2 font-mono text-xs text-purple-400">TOOLS</div>
+                </div>
+                <h3 class="text-xl font-bold font-mono mb-2">Field Tools</h3>
+                <p class="text-gray-400 text-sm">Calculators and file readers that run in your browser.</p>
+            </a>
+        </div>
+    </main>
+
+    <!-- Bottom Nav -->
+    <div class="fixed bottom-0 left-0 w-full z-50 bg-black/90 backdrop-blur-lg border-t border-gray-800">
+        <!-- Sub Nav -->
+        <div class="flex justify-center gap-4 md:gap-8 py-2 border-b border-gray-800/50 bg-gray-900/50 overflow-x-auto">
+            <a href="/land-surveyors-united.html" class="font-mono text-[10px] uppercase tracking-wider text-gray-400 hover:text-white whitespace-nowrap px-2">Land Surveyors United</a>
+            <a href="/mentorship.html" class="font-mono text-[10px] uppercase tracking-wider text-gray-400 hover:text-white whitespace-nowrap px-2">Mentorship</a>
+            <a href="/community-tools.html" class="font-mono text-[10px] uppercase tracking-wider text-gray-400 hover:text-white whitespace-nowrap px-2">Tools</a>
+        </div>
+        <!-- Main Nav -->
+        <div class="flex items-center justify-center gap-6 md:gap-12 py-4">
+            <a href="/" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">A to Zenith</a>
+            <a href="/community.html" class="font-mono text-xs uppercase tracking-widest text-tech-blue">Community</a>
+            <a href="/education.html" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">Education</a>
+            <a href="/surveyors.html" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">Surveyors</a>
+        </div>
+    </div>
+
+    <script type="module" src="/js/corner-button.js"></script>
+    <script type="module" src="/js/traffic-beacon.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+/* ===== Tape-measure scrollbar ===== */
+:root {
+    --tape-w: 30px;              /* housing width: phones */
+    --tape-gap: max(6px, env(safe-area-inset-right));
+}
+@media (min-width: 640px)  { :root { --tape-w: 40px; --tape-gap: max(10px, env(safe-area-inset-right)); } }
+@media (min-width: 1024px) { :root { --tape-w: 52px; --tape-gap: max(16px, env(safe-area-inset-right)); } }
+
+.tape-measure {
+    --s: 0;                      /* 0 = top of page (Zenith), 1 = bottom (Surface) */
+    --panel-h: 96px;
+    --housing-h: calc(var(--tape-w) * 194 / 131);
+    --blade-w: calc(var(--tape-w) * 0.44);
+    position: fixed;
+    z-index: 35;
+    right: var(--tape-gap);
+    top: max(14px, env(safe-area-inset-top));
+    bottom: calc(var(--panel-h) + 10px);
+    width: var(--tape-w);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+.tape-measure.is-visible { opacity: 1; }
+
+/* Housing at the top; its slot faces down toward the blade. */
+.tape-housing {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: var(--housing-h);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    pointer-events: auto;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+    transition: transform 0.15s ease;
+}
+.tape-housing:active { transform: scale(0.95); }
+.tape-housing:focus-visible { outline: 1px solid #facc15; outline-offset: 3px; border-radius: 6px; }
+.tape-housing img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: scaleY(-1);
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* Track: from just inside the housing slot down to the control panel. */
+.tape-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--housing-h) - 3px);
+    bottom: 0;
+}
+
+/* The printed blade stays put and is revealed as it pulls out, so the
+   numbers always read from the housing downward. */
+.tape-blade {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: var(--blade-w);
+    height: calc(var(--s) * 100%);
+    margin-left: calc(var(--blade-w) / -2);
+    pointer-events: auto;
+    touch-action: none;
+    cursor: grab;
+    background: url('/img/tape-blade.png') center top / 100% auto repeat-y;
+    box-shadow: 0 0 10px rgba(250, 204, 21, 0.25), inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+.tape-measure.is-dragging .tape-blade { cursor: grabbing; }
+
+/* Steel hook at the blade tip; it peeks out of the slot when fully retracted. */
+.tape-hook {
+    position: absolute;
+    left: -14%;
+    right: -14%;
+    bottom: -5px;
+    height: 6px;
+    border-radius: 2px 2px 1px 1px;
+    background: linear-gradient(to bottom, #6b7280, #e5e7eb);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* Layer marks: short notches beside the blade, clickable to jump to that layer. */
+.tape-mark {
+    position: absolute;
+    right: calc(50% + var(--blade-w) / 2 + 3px);
+    width: 7px;
+    height: 14px;
+    margin-top: -7px;
+    padding: 0;
+    border: 0;
+    background: linear-gradient(rgba(253, 230, 138, 0.75), rgba(253, 230, 138, 0.75)) center / 100% 2px no-repeat;
+    cursor: pointer;
+    pointer-events: auto;
+}
+.tape-mark-label {
+    position: absolute;
+    right: calc(50% + var(--blade-w) / 2 + 15px);
+    transform: translateY(-50%);
+    padding: 2px 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    pointer-events: auto;
+    font: 600 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.04em;
+    color: rgba(253, 230, 138, 0.8);
+    white-space: nowrap;
+    text-shadow: 0 1px 3px #000;
+    transition: color 0.2s ease;
+}
+.tape-mark-label:hover,
+.tape-mark-label:focus-visible { color: #fff; }
+.tape-mark-label:focus-visible { outline: 1px solid #facc15; outline-offset: 2px; }
+.tape-mark:focus-visible { outline: 1px solid #facc15; outline-offset: 2px; }
+
+@media (max-width: 639px) {
+    .tape-mark-label { display: none; }
+    .tape-mark { width: 6px; height: 18px; margin-top: -9px; }
+}
+
+/* Keep right-anchored overlays clear of the tape. */
+.tape-clear { right: calc(var(--tape-w) + var(--tape-gap) + 10px) !important; }
+@media (max-width: 767px) {
+    .tape-clear-sm { right: calc(var(--tape-w) + var(--tape-gap) - 8px) !important; }
+}

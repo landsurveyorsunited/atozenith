@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>A to Zenith | OPUS Static</title>
+    <meta name="description" content="A field guide to submitting static GNSS data to NGS OPUS: session length, antenna type and ARP height, data formats, reading the extended report, red flags, and when to resubmit.">
+    <link rel="canonical" href="https://landsurveyors.on.websim.com/guides/opus-static.html">
+    <meta name="theme-color" content="#000000">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/tailwind.css">
+    <link rel="stylesheet" href="/guides/guide.css">
+    <script src="https://howard.on.websim.com/walkthrough-bridge.js" defer></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Static Baseline Processing with OPUS",
+        "description": "How to collect and submit static GNSS data to NGS OPUS and interpret the extended report for accuracy verification.",
+        "url": "https://landsurveyors.on.websim.com/guides/opus-static.html",
+        "inLanguage": "en",
+        "about": ["OPUS", "Static GNSS", "CORS", "Antenna Reference Point"],
+        "isPartOf": { "@type": "WebSite", "name": "A to Zenith", "url": "https://landsurveyors.on.websim.com/" },
+        "citation": [
+            "https://geodesy.noaa.gov/OPUS/",
+            "https://geodesy.noaa.gov/OPUS/about.jsp",
+            "https://geodesy.noaa.gov/ANTCAL/",
+            "https://geodesy.noaa.gov/datums/newdatums/index.shtml"
+        ]
+    }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <div class="relative h-[40vh] w-full overflow-hidden flex items-end">
+        <div class="absolute inset-0">
+            <img src="/bg_orbital.png" alt="" class="w-full h-full object-cover opacity-60" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+        </div>
+        <div class="relative z-10 p-8 max-w-7xl mx-auto w-full mb-8">
+            <div class="guide">
+                <a href="/guides.html" class="guide-back">&larr; Guides</a>
+                <div class="guide-kicker">GNSS Workflow</div>
+                <h1 class="guide-title">Static Baseline Processing with OPUS</h1>
+                <p class="guide-lede">Collect a clean static session, submit it to NGS OPUS, and read the extended report like you'd read a closure.</p>
+            </div>
+        </div>
+    </div>
+
+    <main class="flex-grow p-6 md:p-12 fade-in max-w-7xl mx-auto w-full pb-32">
+        <article class="guide">
+
+            <h2>When to use OPUS</h2>
+            <p>OPUS (Online Positioning User Service) processes a single receiver's static GNSS file against nearby CORS and emails back a position tied to the National Spatial Reference System. It earns its place when you need:</p>
+            <ul>
+                <li>Project control or a base position on a job with no usable published control nearby.</li>
+                <li>A datum tie for an RTK base you set up on an unknown point.</li>
+                <li>An independent check on control you established some other way.</li>
+                <li>Basis of bearings and coordinates you can document and someone else can reproduce.</li>
+            </ul>
+            <p>It is not a substitute for a network adjustment when relative accuracy between your own marks matters most. OPUS gives each point a good absolute position; two OPUS points a few hundred feet apart can still disagree by a couple of centimeters. If the job lives on the relationship between marks, observe baselines between them, or look at OPUS Projects.</p>
+
+            <h2>Session length and data requirements</h2>
+            <p>OPUS picks the processing engine from the duration of your file. As stated on the NGS OPUS site at the time of writing:</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Engine</th><th>Duration</th><th>Quality indicators</th></tr></thead>
+                    <tbody>
+                        <tr><td>OPUS-S (static)</td><td>2 to 48 hours</td><td>Peak-to-peak errors, overall RMS, % obs used, % ambiguities fixed</td></tr>
+                        <tr><td>OPUS-RS (rapid static)</td><td>15 minutes to 2 hours</td><td>Standard deviations, normalized RMS, warning messages</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Other requirements NGS lists: dual-frequency GPS carrier phase; the antenna must not move during the session; the file must not cross UTC midnight more than once; files under 2 hours need P2 plus P1 or C1 observables; and the logging interval must be 1, 2, 3, 5, 10, 15 or 30 seconds. OPUS uses only the GPS observables in the file, decimates to 30 seconds, and uses only satellites above 10&deg;.</p>
+            <p>Formats: RINEX 2, RINEX 3, many native receiver formats, and common compressed formats (gzip, zip, Hatanaka). If you compress several files into one upload, they are all processed with the single antenna type and height you enter.</p>
+            <div class="callout">
+                <span class="callout-title">Confirm before you plan</span>
+                <p>These limits are NGS's to change. Check the <a href="https://geodesy.noaa.gov/OPUS/about.jsp">OPUS About page</a> before you build a schedule around them. As general practice, plan well beyond the minimum: NGS's own guidance is that longer sessions fix ambiguities more reliably and average out multipath.</p>
+            </div>
+
+            <h2>Steps</h2>
+            <ol>
+                <li><strong>Plan the occupation.</strong> Open sky above 10&deg;, no reflective surfaces nearby, away from fences and vehicles. Check for space weather alerts; NGS notes OPUS-RS can fail during ionospheric disturbances or a strong weather front.</li>
+                <li><strong>Set up and record the antenna.</strong> Write down the exact antenna model, the serial number, and whether it has a radome. Use a tripod with tribrach or a fixed-height tripod; a bipod-braced rod is fine only if it truly does not move.</li>
+                <li><strong>Measure the height.</strong> Measure at setup and again at teardown, in both meters and feet if your tape allows. The two should agree to a millimeter or two.</li>
+                <li><strong>Log the session.</strong> Start time, end time, height measurements, mark description, photo of the setup and the mark.</li>
+                <li><strong>Convert and upload.</strong> Upload at <a href="https://geodesy.noaa.gov/OPUS/">geodesy.noaa.gov/OPUS</a>, select the antenna, enter the ARP height, choose the extended report, and select the state plane zone and geoid you need in the options.</li>
+                <li><strong>Wait a day if you can.</strong> Processing within 24 hours uses ultra-rapid orbits and may miss CORS that archive late. Rapid orbits are available the next day and give a slight improvement.</li>
+            </ol>
+
+            <h3>Antenna type and ARP height</h3>
+            <p>OPUS applies the antenna's calibration model based on the IGS antenna code you choose (e.g. a model code plus a radome code such as <code>NONE</code>). NGS warns that choosing the wrong antenna can cause a height error as large as 80 cm and a horizontal error up to 1 cm. Find the exact code in the <a href="https://geodesy.noaa.gov/ANTCAL/">NGS antenna calibration</a> database, which also has a drawing showing where the ARP is on your antenna. It is usually the bottom of the mount, not the phase center and not the rim.</p>
+            <p>OPUS wants the <strong>vertical</strong> height from the mark to the ARP, in meters. Do not enter a slant height. If you measured slant to the edge of the antenna or a measure-up mark, reduce it to vertical using the manufacturer's radius and the offset between that measure-up point and the ARP, then add the offset. On a fixed-height tripod with the antenna seated directly on the mount, the ARP height is usually the tripod's certified height; any adapter adds to it.</p>
+            <div class="callout warn">
+                <span class="callout-title">The error OPUS cannot catch</span>
+                <p>NGS states plainly that user errors such as the wrong antenna or a wrong ARP height cannot be detected by OPUS. A blown height will produce a clean-looking report with the wrong elevation.</p>
+            </div>
+
+            <h2>Reading the extended report</h2>
+            <p>The extended report adds base station details and solution statistics. Go through it top to bottom:</p>
+            <ul>
+                <li><strong>Antenna name and ARP height.</strong> Read them back against your field log first. Every other number depends on them.</li>
+                <li><strong>Orbits used.</strong> Precise or rapid is what NGS calls a quality solution. Ultra-rapid means you submitted too early.</li>
+                <li><strong>OBS USED.</strong> Usable observations over total. NGS's quality benchmark is over 90%.</li>
+                <li><strong># FIXED AMB.</strong> Fixed over total ambiguities (static). Benchmark: over 50%. For rapid static, ambiguities are always reported as 100% fixed, so this tells you nothing there.</li>
+                <li><strong>OVERALL RMS.</strong> For static, the RMS of the phase observables across the three baselines; benchmark under 3 cm. For rapid static it is a unitless normalized RMS.</li>
+                <li><strong>Peak-to-peak errors (static).</strong> The column next to each coordinate is the spread between the three independent single-baseline solutions, not a standard deviation. Benchmark: under 5 cm. Ellipsoid height is usually the largest.</li>
+                <li><strong>Base stations used.</strong> The CORS used, with their positions and distances. Note them in your report.</li>
+                <li><strong>Reference frame, epoch and geoid.</strong> NAD 83 realization and epoch, and the geoid model used to compute orthometric height. These belong on your plat or control report.</li>
+            </ul>
+            <p>For OPUS-RS, NGS's quality criterion is simply that the solution contains no warning messages.</p>
+
+            <h2>Red flags</h2>
+            <ul>
+                <li>Peak-to-peak over 5 cm in any component, especially when one CORS disagrees with the other two.</li>
+                <li>Observations used well under 90%, or ambiguities fixed under 50%.</li>
+                <li>A base station much farther away than the others, or CORS on the other side of a mountain range from your site.</li>
+                <li>Any warning text in the report. Read it; don't skim past it.</li>
+                <li>An antenna code that doesn't match the hardware, or <code>NONE</code> chosen as the antenna instead of looking it up.</li>
+                <li>An elevation that disagrees with a nearby benchmark or your level run by more than you can explain with the geoid model.</li>
+            </ul>
+
+            <h2>When to resubmit</h2>
+            <ul>
+                <li>You processed same-day: resubmit the next day for rapid orbits and late-archived CORS.</li>
+                <li>One CORS is clearly the outlier: the OPUS options let you exclude or choose base stations. Check that station's recent performance on the <a href="https://geodesy.noaa.gov/CORS/">NGS CORS site</a> before excluding it.</li>
+                <li>You entered the wrong antenna or height: resubmit with the correct values. Don't hand-correct the output.</li>
+                <li>The data itself is poor (low obs used, many cycle slips): resubmitting won't fix it. Reoccupy.</li>
+            </ul>
+
+            <h2>Field checklist</h2>
+            <ul class="checklist">
+                <li>Antenna model, serial and radome written down (photo of the label)</li>
+                <li>Height measured at setup and teardown, both agree</li>
+                <li>Height type noted: vertical to ARP, or slant to which point</li>
+                <li>Logging interval set to an OPUS-accepted rate</li>
+                <li>Session length planned past the minimum for the engine you want</li>
+                <li>Start and stop times recorded; session doesn't cross UTC midnight twice</li>
+                <li>Mark and setup photographed; obstructions sketched</li>
+                <li>Plumb and level checked at teardown</li>
+            </ul>
+
+            <h2>Common mistakes</h2>
+            <ul>
+                <li>Entering a slant height, or a height to the phase center, instead of vertical to the ARP.</li>
+                <li>Feet entered where OPUS expects meters.</li>
+                <li>Using a generic antenna or <code>NONE</code> because the right code took effort to find.</li>
+                <li>Treating peak-to-peak as a 95% confidence value. It is a range of three solutions.</li>
+                <li>Reporting coordinates without the NAD 83 realization, epoch and geoid model.</li>
+                <li>Trusting a single session for control that matters.</li>
+            </ul>
+
+            <h2>How to check your result</h2>
+            <p>NGS's own advice is the best one: <strong>observe again</strong>. A second session that agrees is the easiest way to raise confidence. To keep it independent, use a different day and time of day, and if possible a different observer and different equipment. Then:</p>
+            <ul>
+                <li>Compare the two OPUS solutions. Differences should fall comfortably inside the reported peak-to-peak or standard deviations.</li>
+                <li>Occupy a nearby published NGS mark the same way and compare your OPUS result with its datasheet values (same realization and epoch).</li>
+                <li>Tie into existing project control or a level run and confirm the differences make sense.</li>
+            </ul>
+            <p>Keep the raw file, the RINEX, the OPUS report and your field log together. That bundle is your evidence of the basis of coordinates.</p>
+
+            <div class="callout">
+                <span class="callout-title">Datum modernization</span>
+                <p>NGS is preparing to replace NAD 83 and NAVD 88 with NATRF2022 and NAPGD2022; check the <a href="https://geodesy.noaa.gov/datums/newdatums/index.shtml">NGS New Datums page</a> for current status before you commit a long-term project to either system, and always state which one your coordinates are on.</p>
+            </div>
+
+            <div class="guide-sources">
+                <h3>Sources</h3>
+                <ul>
+                    <li><a href="https://geodesy.noaa.gov/OPUS/">NGS OPUS</a> and <a href="https://geodesy.noaa.gov/OPUS/about.jsp">About OPUS</a> (requirements, report fields, quality criteria)</li>
+                    <li><a href="https://geodesy.noaa.gov/ANTCAL/">NGS Antenna Calibrations</a></li>
+                    <li><a href="https://geodesy.noaa.gov/CORS/">NGS CORS Network</a></li>
+                    <li><a href="https://geodesy.noaa.gov/datums/newdatums/index.shtml">NGS New Datums</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <!-- Bottom Nav -->
+    <div class="fixed bottom-0 left-0 w-full z-50 bg-black/90 backdrop-blur-lg border-t border-gray-800">
+        <!-- Sub Nav -->
+        <div class="flex justify-center gap-4 md:gap-8 py-2 border-b border-gray-800/50 bg-gray-900/50 overflow-x-auto">
+            <a href="/onboarding.html" class="font-mono text-[10px] uppercase tracking-wider text-gray-400 hover:text-white whitespace-nowrap px-2">Onboarding</a>
+            <a href="/guides.html" class="font-mono text-[10px] uppercase tracking-wider text-white whitespace-nowrap px-2">Guides</a>
+            <a href="/courses.html" class="font-mono text-[10px] uppercase tracking-wider text-gray-400 hover:text-white whitespace-nowrap px-2">Courses</a>
+        </div>
+        <!-- Main Nav -->
+        <div class="flex items-center justify-center gap-6 md:gap-12 py-4">
+            <a href="/" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">A to Zenith</a>
+            <a href="/community.html" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">Community</a>
+            <a href="/education.html" class="font-mono text-xs uppercase tracking-widest text-tech-blue">Education</a>
+            <a href="/surveyors.html" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">Surveyors</a>
+        </div>
+    </div>
+    <script type="module" src="/js/corner-button.js"></script>
+    <script type="module" src="/js/traffic-beacon.js"></script>
+</body>
+</html>

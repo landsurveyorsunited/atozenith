@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>A to Zenith | Tools</title>
+    <meta name="description" content="Free browser tools for land surveyors: combined scale factor calculator, NGS geoid height lookup, and a RINEX observation header reader.">
+    <link rel="canonical" href="https://landsurveyors.on.websim.com/community-tools.html">
+    <meta name="theme-color" content="#000000">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/tailwind.css">
+    <script src="https://howard.on.websim.com/walkthrough-bridge.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <div class="relative h-[40vh] w-full overflow-hidden flex items-end">
+        <div class="absolute inset-0">
+            <img src="bg_drone.png" class="w-full h-full object-cover opacity-60" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+        </div>
+        <div class="relative z-10 p-8 max-w-7xl mx-auto w-full mb-8">
+             <h1 class="text-3xl md:text-5xl font-mono font-bold text-white mb-2">Community <span class="text-tech-blue">Tools</span></h1>
+             <p class="text-gray-300 font-mono text-sm max-w-xl">Open source utilities and calculators for the modern surveyor.</p>
+        </div>
+    </div>
+
+    <main class="flex-grow p-6 md:p-12 fade-in max-w-7xl mx-auto w-full pb-32">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Tool Card -->
+            <div class="bg-gray-900/50 border border-gray-800 p-6 rounded-lg hover:border-tech-blue transition-all group">
+                <div class="mb-4 text-tech-blue group-hover:scale-110 transition-transform origin-left">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                </div>
+                <h3 class="font-bold font-mono text-lg mb-2">Geoid Height</h3>
+                <p class="text-sm text-gray-400 mb-4">Geoid height (N) for any US lat/long from NGS models (GEOID18, GEOID12B&hellip;), plus h &harr; H.</p>
+                <a href="/tools/geoid.html" class="text-xs font-mono uppercase text-tech-blue hover:text-white">Launch Tool &rarr;</a>
+            </div>
+
+            <!-- Tool Card -->
+            <div class="bg-gray-900/50 border border-gray-800 p-6 rounded-lg hover:border-tech-blue transition-all group">
+                <div class="mb-4 text-signal-green group-hover:scale-110 transition-transform origin-left">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
+                </div>
+                <h3 class="font-bold font-mono text-lg mb-2">Combined Scale Factor</h3>
+                <p class="text-sm text-gray-400 mb-4">Elevation and combined factors from k and height, with grid &harr; ground distance conversion.</p>
+                <a href="/tools/scale-factor.html" class="text-xs font-mono uppercase text-tech-blue hover:text-white">Launch Tool &rarr;</a>
+            </div>
+
+             <!-- Tool Card -->
+            <div class="bg-gray-900/50 border border-gray-800 p-6 rounded-lg hover:border-tech-blue transition-all group">
+                <div class="mb-4 text-purple-400 group-hover:scale-110 transition-transform origin-left">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                </div>
+                <h3 class="font-bold font-mono text-lg mb-2">RINEX Header Reader</h3>
+                <p class="text-sm text-gray-400 mb-4">Read a RINEX 2/3 observation header in your browser: receiver, antenna, position, obs types, epochs. Header to CSV.</p>
+                <a href="/tools/rinex.html" class="text-xs font-mono uppercase text-tech-blue hover:text-white">Launch Tool &rarr;</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Nav -->
+    <div class="fixed bottom-0 left-0 w-full z-50 bg-black/90 backdrop-blur-lg border-t border-gray-800">
+        <!-- Sub Nav -->
+        <div class="flex justify-center gap-4 md:gap-8 py-2 border-b border-gray-800/50 bg-gray-900/50 overflow-x-auto">
+            <a href="/land-surveyors-united.html" class="font-mono text-[10px] uppercase tracking-wider text-gray-400 hover:text-white whitespace-nowrap px-2">Land Surveyors United</a>
+            <a href="/mentorship.html" class="font-mono text-[10px] uppercase tracking-wider text-gray-400 hover:text-white whitespace-nowrap px-2">Mentorship</a>
+            <a href="/community-tools.html" class="font-mono text-[10px] uppercase tracking-wider text-white whitespace-nowrap px-2">Tools</a>
+        </div>
+        <!-- Main Nav -->
+        <div class="flex items-center justify-center gap-6 md:gap-12 py-4">
+            <a href="/" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">A to Zenith</a>
+            <a href="/community.html" class="font-mono text-xs uppercase tracking-widest text-tech-blue">Community</a>
+            <a href="/education.html" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">Education</a>
+            <a href="/surveyors.html" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">Surveyors</a>
+        </div>
+    </div>
+    <script type="module" src="/js/corner-button.js"></script>
+    <script type="module" src="/js/traffic-beacon.js"></script>
+</body>
+</html>

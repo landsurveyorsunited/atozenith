@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>A to Zenith</title>
+    <meta name="description" content="A to Zenith is an interactive guide to geodetic control and land surveying, from the surface control point in the ground up through GNSS, correction and relay satellites in orbit, with a land surveyor dictionary and community tools.">
+    <meta property="og:description" content="An interactive guide to geodetic control and land surveying, from the surface control point up to the satellites overhead.">
+    <link rel="canonical" href="https://landsurveyors.on.websim.com/">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "A to Zenith",
+        "url": "https://landsurveyors.on.websim.com/",
+        "description": "An interactive guide to geodetic control and land surveying, from the surface control point in the ground up through GNSS, correction and relay satellites in orbit.",
+        "inLanguage": "en",
+        "about": ["Land surveying", "Geodetic control", "GNSS"]
+    }
+    </script>
+    <meta name="theme-color" content="#000000">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" href="/img/icon-192.png">
+    <link rel="apple-touch-icon" href="/img/icon-192.png">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Import Map -->
+    <script type="importmap">
+    {
+        "imports": {
+            "react": "https://esm.sh/react@18.3.1",
+            "react-dom": "https://esm.sh/react-dom@18.3.1",
+            "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+            "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
+            "react/jsx-dev-runtime": "https://esm.sh/react@18.3.1/jsx-dev-runtime",
+            "three": "https://esm.sh/three@0.160.0",
+            "three/addons/": "https://esm.sh/three@0.160.0/examples/jsm/",
+            "gsap": "https://esm.sh/gsap@3.12.5",
+            "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+            "gsap/ScrollToPlugin": "https://esm.sh/gsap@3.12.5/ScrollToPlugin",
+            "lucide-react": "https://esm.sh/lucide-react@0.292.0?external=react",
+            "@react-three/fiber": "https://esm.sh/@react-three/fiber@8.15.16?external=three,react,react-dom",
+            "@react-three/drei": "https://esm.sh/@react-three/drei@9.99.0?external=three,react,react-dom,@react-three/fiber"
+        }
+    }
+    </script>
+
+
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/js/admin/traffic.css">
+    <link rel="stylesheet" href="/js/admin/github.css">
+    <link rel="stylesheet" href="/tailwind.css">
+    <link rel="stylesheet" href="/tape-measure.css">
+    <link rel="stylesheet" href="/mobile.css">
+    <script src="https://howard.on.websim.com/walkthrough-bridge.js" defer></script>
+</head>
+<body>
+    <div id="root">
+        <!-- Static intro for crawlers and no-JS visitors; React replaces it on mount. -->
+        <main class="seo-intro">
+            <h1>A to Zenith</h1>
+            <p>An interactive window into geodetic control and land surveying: from the physical control point in the ground, through drones and aviation, up to the GNSS, correction and relay satellites orbiting overhead.</p>
+            <nav>
+                <a href="/about.html">About</a>
+                <a href="/land-surveyors-united.html">Land Surveyors United</a>
+                <a href="/community.html">Community</a>
+                <a href="/education.html">Education</a>
+                <a href="/dictionary.html">Land Surveyor Dictionary</a>
+                <a href="/directory.html">Directory</a>
+                <a href="/jobs.html">Jobs</a>
+                <a href="/events.html">Events</a>
+                <a href="/sitemap.html">Site map</a>
+            </nav>
+        </main>
+    </div>
+    <div class="scan-line"></div>
+
+    <script type="module" src="/js/app.jsx"></script>
+    <script type="module" src="/js/corner-button.js"></script>
+    <script type="module" src="/js/traffic-beacon.js"></script>
+</body>
+</html>

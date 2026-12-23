@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>A to Zenith | Scale Factor</title>
+    <meta name="description" content="Combined scale factor calculator for surveyors: elevation factor from ellipsoid height, combined factor from grid scale factor, and grid/ground distance conversion.">
+    <link rel="canonical" href="https://landsurveyors.on.websim.com/tools/scale-factor.html">
+    <meta name="theme-color" content="#000000">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/tailwind.css">
+    <link rel="stylesheet" href="/js/tools/tools.css">
+    <script src="https://howard.on.websim.com/walkthrough-bridge.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <div class="relative h-[40vh] w-full overflow-hidden flex items-end">
+        <div class="absolute inset-0">
+            <img src="/bg_drone.png" class="w-full h-full object-cover opacity-60" alt="" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+        </div>
+        <div class="relative z-10 p-8 max-w-7xl mx-auto w-full mb-8">
+             <a href="/community-tools.html" class="tool-back">&larr; Tools</a>
+             <h1 class="text-3xl md:text-5xl font-mono font-bold text-white mb-2">Combined <span class="text-tech-blue">Scale Factor</span></h1>
+             <p class="text-gray-300 font-mono text-sm max-w-xl">Elevation and combined factors, grid &harr; ground.</p>
+        </div>
+    </div>
+
+    <main class="flex-grow p-6 md:p-12 fade-in max-w-7xl mx-auto w-full pb-32">
+        <div class="tool-wrap">
+            <section class="tool-card">
+                <h2>Factors</h2>
+                <div class="tool-row">
+                    <div class="tool-seg" id="hmode">
+                        <button type="button" data-mode="h" class="on">Ellipsoid height h</button>
+                        <button type="button" data-mode="HN">H + N</button>
+                    </div>
+                    <select class="tool-select" id="unit">
+                        <option value="m">metres</option>
+                        <option value="usft">US survey ft</option>
+                        <option value="ift">international ft</option>
+                    </select>
+                </div>
+                <div class="tool-grid">
+                    <label class="tool-field"><span>Grid scale factor k</span><input class="tool-input" id="k" inputmode="decimal" placeholder="0.99997059" autocomplete="off"><small>From your state plane / UTM software or datasheet</small></label>
+                    <label class="tool-field" data-for="h"><span>Ellipsoid height h</span><input class="tool-input" id="h" inputmode="decimal" placeholder="1728.227" autocomplete="off"><small></small></label>
+                    <label class="tool-field tool-hidden" data-for="HN"><span>Orthometric height H</span><input class="tool-input" id="H" inputmode="decimal" autocomplete="off"><small></small></label>
+                    <label class="tool-field tool-hidden" data-for="HN"><span>Geoid height N</span><input class="tool-input" id="N" inputmode="decimal" placeholder="-16.521" autocomplete="off"><small><a href="/tools/geoid.html" class="text-tech-blue">Look up N &rarr;</a></small></label>
+                    <label class="tool-field"><span>Earth radius R (m)</span><input class="tool-input" id="R" inputmode="decimal" value="6371000" autocomplete="off"><small id="Rnote">Mean radius</small></label>
+                    <label class="tool-field"><span>Latitude for R (optional)</span><input class="tool-input" id="latR" placeholder="39 56 58 N" autocomplete="off"><small id="latRnote">Sets R = &radic;(MN) on GRS80, as NGS NCAT does</small></label>
+                </div>
+                <div class="tool-results" style="margin-top:18px">
+                    <div class="tool-stat"><div class="k">Elevation factor</div><div class="v" id="ef">&mdash;</div><div class="s" id="efppm"></div></div>
+                    <div class="tool-stat"><div class="k">Combined factor</div><div class="v gold" id="cf">&mdash;</div><div class="s" id="cfppm"></div></div>
+                </div>
+                <p class="tool-note" id="hused"></p>
+            </section>
+
+            <section class="tool-card">
+                <h2>Grid &harr; Ground</h2>
+                <div class="tool-grid">
+                    <label class="tool-field"><span>Ground distance</span><input class="tool-input" id="ground" inputmode="decimal" autocomplete="off"><small></small></label>
+                    <label class="tool-field"><span>Grid distance</span><input class="tool-input" id="grid" inputmode="decimal" autocomplete="off"><small></small></label>
+                </div>
+                <p class="tool-note">Grid = ground &times; CF &middot; Ground = grid &divide; CF. Distances in any one unit.</p>
+            </section>
+
+            <p class="tool-note"><b>Method:</b> EF = R / (R + h), CF = k &times; EF, with h = H + N when entered as orthometric height. <b>Units:</b> 1 US survey ft = 1200/3937 m = 0.3048006096&hellip; m; 1 international ft = 0.3048 m exactly (2 ppm apart).</p>
+        </div>
+    </main>
+
+    <!-- Bottom Nav -->
+    <div class="fixed bottom-0 left-0 w-full z-50 bg-black/90 backdrop-blur-lg border-t border-gray-800">
+        <!-- Sub Nav -->
+        <div class="flex justify-center gap-4 md:gap-8 py-2 border-b border-gray-800/50 bg-gray-900/50 overflow-x-auto">
+            <a href="/land-surveyors-united.html" class="font-mono text-[10px] uppercase tracking-wider text-gray-400 hover:text-white whitespace-nowrap px-2">Land Surveyors United</a>
+            <a href="/mentorship.html" class="font-mono text-[10px] uppercase tracking-wider text-gray-400 hover:text-white whitespace-nowrap px-2">Mentorship</a>
+            <a href="/community-tools.html" class="font-mono text-[10px] uppercase tracking-wider text-white whitespace-nowrap px-2">Tools</a>
+        </div>
+        <!-- Main Nav -->
+        <div class="flex items-center justify-center gap-6 md:gap-12 py-4">
+            <a href="/" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">A to Zenith</a>
+            <a href="/community.html" class="font-mono text-xs uppercase tracking-widest text-tech-blue">Community</a>
+            <a href="/education.html" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">Education</a>
+            <a href="/surveyors.html" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">Surveyors</a>
+        </div>
+    </div>
+    <script type="module" src="/js/tools/scale-factor.js"></script>
+    <script type="module" src="/js/corner-button.js"></script>
+    <script type="module" src="/js/traffic-beacon.js"></script>
+</body>
+</html>

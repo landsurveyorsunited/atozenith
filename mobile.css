@@ -1,0 +1,70 @@
+/* Mobile & tablet responsive overrides (loaded last) */
+
+/* Dynamic viewport units: stable height as phone URL bars show/hide */
+@supports (height: 100dvh) {
+    .h-\[120vh\] { height: 120dvh; }
+    .h-\[200vh\] { height: 200dvh; }
+    .modal-iframe { height: 85dvh; }
+    @media (max-width: 767px) {
+        .h-\[60vh\] { height: 60dvh; }
+        .max-h-\[75vh\] { max-height: 75dvh; }
+        .max-h-\[70vh\] { max-height: 70dvh; }
+    }
+    @media (max-width: 768px) { .modal-iframe { height: 92dvh; } }
+}
+
+/* Phones: readable text (was 8-10px) */
+@media (max-width: 639px) {
+    .text-\[8px\], .text-\[9px\] { font-size: 11px; }
+    .text-\[10px\] { font-size: 12px; }
+    /* keep hero copy clear of the tape measure */
+    .typewriter-wrap { padding-right: calc(var(--tape-w) + var(--tape-gap)); }
+}
+
+/* Touch devices: 44px tap targets */
+@media (hover: none) and (pointer: coarse) {
+    .bottom-nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 6px; }
+    .bottom-subnav a { min-height: 40px; display: inline-flex; align-items: center; padding-left: 12px; padding-right: 12px; }
+    #topPanel button[aria-label="Toggle Zenith Panel"] { min-width: 44px; min-height: 44px; }
+    .tape-mark, .tape-mark-label { position: relative; }
+    .tape-mark::after { content: ""; position: absolute; inset: -12px -8px; }
+    /* 3D scene: vertical swipes scroll the page, horizontal drags orbit */
+    #zenithSceneContainer canvas { touch-action: pan-y; }
+}
+
+/* Panels and modals: don't chain scroll into the page */
+.no-scrollbar, .modal-iframe { overscroll-behavior: contain; }
+
+/* Lighter effects on small screens / reduced motion */
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+    .scan-line { display: none; }
+    .glass-panel { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+}
+
+/* Tablets (portrait): trim oversized desktop type */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .md\:text-\[12rem\] { font-size: 8rem; }
+}
+
+/* Passport mini badge: ~25% larger, and clear of the tape measure on phones */
+passport-badge {
+    transform: scale(1.25);
+    transform-origin: bottom right;
+}
+passport-badge[data-fixed][data-h="right"] {
+    right: calc(var(--tape-w) + var(--tape-gap) + 6px) !important;
+}
+
+/* Tablets: portrait iPad / small landscape */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .md\:text-5xl { font-size: 2.25rem; line-height: 1; }
+    .md\:w-\[450px\] { width: min(450px, 46vw); }
+    .md\:max-h-\[85vh\] { max-height: 80dvh; }
+    .bottom-nav { gap: 1.5rem; }
+}
+
+/* Landscape phones: short viewports */
+@media (max-height: 500px) and (orientation: landscape) {
+    #topPanel > div { max-height: 60dvh; }
+    .drone-container { width: 90px; height: 90px; }
+}

@@ -1,0 +1,466 @@
+/* ===== Global styles from index.html ===== */
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #111827;
+    color: white;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Hide scrollbar for immersive feel but allow scrolling */
+::-webkit-scrollbar {
+    width: 0px;
+    background: transparent;
+}
+
+.hud-text {
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}
+
+.glass-panel {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.scan-line {
+    width: 100%;
+    height: 100px;
+    z-index: 10;
+    background: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(255, 255, 255, 0.03) 50%, rgba(0,0,0,0) 100%);
+    opacity: 0.1;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    position: fixed;
+    top: 0;
+    animation: scan 10s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes scan {
+    0% { top: -100px; }
+    100% { top: 100%; }
+}
+
+/* Gradient Overlays for Seamless Transitions */
+.layer-gradient-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    background: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+    z-index: 5;
+    pointer-events: none;
+}
+
+.layer-gradient-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 30%;
+    background: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* Surface/video container: full viewport height so video hugs the top and plays fully */
+.surface-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Ensure the surface layer video truly covers the entire viewport with no letterboxing */
+.surface-video video {
+    position: relative;
+    top: 0!important;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    /* slight zoom-in to eliminate any residual bars from the encoded aspect ratio */
+    transform: scale(1.48);
+}
+
+/* Bottom navigation shimmering gold style */
+.bottom-nav a,
+.bottom-subnav a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.25s ease, text-shadow 0.25s ease, background-position 0.25s ease;
+}
+.bottom-nav a:hover,
+.bottom-subnav a:hover {
+    background: linear-gradient(120deg, #fde68a 0%, #facc15 30%, #f97316 60%, #facc15 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 12px rgba(250, 204, 21, 0.6);
+    animation: shimmerGold 2s linear infinite;
+}
+.shimmer-gold {
+    background: linear-gradient(120deg, #fde68a 0%, #facc15 30%, #f97316 60%, #facc15 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 12px rgba(250, 204, 21, 0.6);
+    animation: shimmerGold 2.2s linear infinite;
+}
+@keyframes shimmerGold {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+/* GIF transparency helpers */
+.gif-frame {
+    background: transparent !important;
+    display: block;
+    position: relative;
+    overflow: hidden;
+}
+.gif-frame .gif-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: transparent;
+    mix-blend-mode: screen; /* lighten dark backgrounds */
+    filter: brightness(1.98) contrast(1.05) saturate(1.05);
+}
+.gif-frame.invert .gif-img {
+    mix-blend-mode: multiply;
+    filter: brightness(0.95) contrast(1) saturate(1);
+}
+
+/* Center-logo zoom animation */
+.logo-zoom-enter {
+    transform: scale(0.7);
+    opacity: 0;
+}
+.logo-zoom-enter.logo-zoom-active {
+    animation: logoZoomIn 1.4s ease-out forwards;
+}
+@keyframes logoZoomIn {
+    0% { transform: scale(0.7); opacity: 0; }
+    40% { transform: scale(1.05); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Drone animation within Surface container */
+.drone-container {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    pointer-events: none;
+    width: 180px;
+    height: 180px;
+    overflow: visible;
+}
+/* Responsive drone sizing */
+@media (max-width: 640px) {
+    .drone-container { width: 120px; height: 120px; bottom: -6px; }
+}
+@media (min-width: 1024px) {
+    .drone-container { width: 220px; height: 220px; bottom: 0; }
+}
+
+.drone-sprite {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: transparent;
+    mix-blend-mode: screen;
+}
+.drone-flight-loop {
+    animation: droneFlight 16s ease-in-out infinite;
+    transform-origin: center center;
+}
+@keyframes droneFlight {
+    0% {
+        transform: translate(-50%, 120%) scale(0.6);
+        opacity: 0;
+    }
+    10% {
+        transform: translate(-50%, 0%) scale(0.8);
+        opacity: 1;
+    }
+    25% {
+        transform: translate(-50%, -20%) scale(0.95);
+    }
+    40% {
+        transform: translate(-50%, -42%) scale(1.02);
+    }
+    55% {
+        transform: translate(-50%, -68%) scale(1.08);
+    }
+    65% {
+        transform: translate(-50%, -28%) scale(0.95);
+    }
+    80% {
+        transform: translate(-50%, 120%) scale(0.6);
+        opacity: 0;
+    }
+    100% {
+        transform: translate(-50%, 120%) scale(0.6);
+        opacity: 0;
+    }
+}
+
+/* Rotating phrase fade effect */
+.phrase-fade {
+    transition: opacity 0.8s ease;
+}
+
+/* Typewriter effect */
+.typewriter-target {
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 2px solid rgba(255,255,255,0.4);
+    opacity: 0;
+}
+.section-inview .typewriter-target {
+    animation:
+        typewriter 4s steps(40, end),
+        caretBlink 0.8s step-end infinite alternate;
+    opacity: 1;
+}
+.section-inview .typewriter-fast {
+    animation:
+        typewriter 2.2s steps(40, end),
+        caretBlink 0.6s step-end infinite alternate;
+}
+@keyframes typewriter {
+    0% { width: 0; }
+    100% { width: 100%; }
+}
+@keyframes caretBlink {
+    0% { border-color: rgba(255,255,255,0.4); }
+    50% { border-color: transparent; }
+    100% { border-color: rgba(255,255,255,0.4); }
+}
+
+/* ===== Shared page styles (about/events/courses/surveyors/etc.) ===== */
+body { background-color: #000; color: white; -webkit-font-smoothing: antialiased; }
+.fade-in { animation: fadeIn 0.5s ease-out forwards; opacity: 0; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.bottom-nav a,
+.bottom-subnav a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.25s ease, text-shadow 0.25s ease, background-position 0.25s ease;
+}
+.bottom-nav a:hover,
+.bottom-subnav a:hover {
+    background: linear-gradient(120deg, #fde68a 0%, #facc15 30%, #f97316 60%, #facc15 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 12px rgba(250, 204, 21, 0.6);
+    animation: shimmerGold 2s linear infinite;
+}
+.shimmer-gold {
+    background: linear-gradient(120deg, #fde68a 0%, #facc15 30%, #f97316 60%, #facc15 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 12px rgba(250, 204, 21, 0.6);
+    animation: shimmerGold 2.2s linear infinite;
+}
+@keyframes shimmerGold {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+/* events.html specific (shares base fade/shimmer already) */
+
+/* about.html additional styles */
+.prose.prose-invert { color: inherit; }
+
+/* community.html extras */
+@keyframes flashLSU {
+    0% { color: #ffffff; }
+    50% { color: #ff9900; }
+    100% { color: #ffffff; }
+}
+.lsu-flash {
+    animation: flashLSU 1.6s infinite;
+}
+
+/* Continent grid and modal iframe */
+.continent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 12px; margin-top: 16px; }
+.continent-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04); padding: 12px; border-radius: 10px; cursor: pointer; }
+.continent-header { font-family: 'Space Grotesk', monospace; font-weight:700; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; }
+.continent-content { max-height:0; overflow:hidden; transition: max-height 0.35s ease; }
+.continent-content.active { max-height: 600px; }
+.country-list { display:flex; flex-direction:column; gap:6px; font-size:13px; }
+.country-link { color: #cbd5e1; text-decoration:none; }
+.country-link:hover { color: #00f0ff; text-decoration:underline; }
+
+.global-links { display:flex; gap:10px; margin-top:18px; }
+.global-link-card { background: rgba(255,255,255,0.02); padding:10px 12px; border-radius:8px; color:#cbd5e1; text-decoration:none; border:1px solid rgba(255,255,255,0.03); }
+
+/* Modal iframe */
+.modal-iframe-backdrop { position:fixed; inset:0; background:rgba(0,0,0,0.85); display:flex; align-items:center; justify-content:center; z-index:9999; padding:12px; }
+.modal-iframe { width:100%; max-width:1100px; height:85vh; border-radius:12px; border:1px solid rgba(255,255,255,0.06); overflow:hidden; background:#000; }
+.modal-close { position:absolute; right:22px; top:18px; background:transparent; border:1px solid rgba(255,255,255,0.06); color:#fff; padding:8px 10px; border-radius:8px; cursor:pointer; }
+
+@media (max-width: 768px) {
+    .modal-iframe { width:100%; height:92vh; border-radius:8px; }
+    .global-links { flex-direction:column; }
+}
+
+/* land-surveyors-united.html already uses shared bottom styles */
+
+/* dictionary.html styles */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.glass-panel { background: rgba(10, 10, 15, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
+
+.sidebar { transform: translateX(-100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); will-change: transform; }
+.sidebar.open { transform: translateX(0); }
+.sidebar-backdrop { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.sidebar-backdrop.open { opacity: 1; pointer-events: auto; }
+
+.letter-btn.active { background-color: #f59e0b; color: black; border-color: #f59e0b; }
+
+/* Top A–Z index */
+#alphabet-index {
+    position: relative;
+    z-index: 10;
+}
+
+#alphabet-index-inner {
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+}
+
+#alphabet-index-inner::-webkit-scrollbar {
+    height: 4px;
+}
+
+.alpha-chip {
+    min-width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(148,163,184,0.4);
+    font-family: "Space Grotesk", monospace;
+    font-size: 0.7rem;
+    text-align: center;
+    line-height: 1.6rem;
+    color: #9ca3af;
+    background: rgba(15,23,42,0.8);
+    flex-shrink: 0;
+}
+
+.alpha-chip.active {
+    border-color: #f59e0b;
+    background: #f59e0b;
+    color: #000;
+}
+
+/* Mobile: index down the left side */
+@media (max-width: 768px) {
+    #alphabet-index {
+        position: fixed;
+        top: 72px;
+        bottom: 0;
+        left: 0;
+        width: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.25rem 0;
+        background: linear-gradient(to right, rgba(0,0,0,0.85), transparent);
+        pointer-events: none;
+    }
+
+    #alphabet-index-inner {
+        flex-direction: column;
+        align-items: center;
+        overflow-y: auto;
+        overflow-x: hidden;
+        max-height: 100%;
+        pointer-events: auto;
+    }
+
+    .alpha-chip {
+        margin: 0.1rem 0;
+    }
+
+    #main-content {
+        padding-left: 0.5rem;
+    }
+}
+
+/* modal transitions */
+#term-modal { transition: opacity 0.3s ease; }
+#modal-panel { transition: transform 0.3s ease; }
+
+/* You can extend with any additional unique styles from other pages as needed */
+/* 3D satellite selector icons */
+.sat-icon {
+    filter: drop-shadow(0 6px 6px rgba(0,0,0,.6)) grayscale(.55) brightness(.75);
+    transform: perspective(300px) rotateX(8deg) rotateY(-10deg);
+    transition: transform .4s ease, filter .4s ease;
+    animation: sat-float 4s ease-in-out infinite;
+}
+button:hover > .sat-icon { filter: drop-shadow(0 8px 8px rgba(0,0,0,.6)) grayscale(0) brightness(1); }
+.sat-icon-active {
+    filter: drop-shadow(0 0 10px rgba(245,158,11,.45)) drop-shadow(0 8px 8px rgba(0,0,0,.6));
+    transform: perspective(300px) rotateX(4deg) rotateY(10deg) scale(1.1);
+}
+@keyframes sat-float { 50% { translate: 0 -3px; } }
+@media (prefers-reduced-motion: reduce) { .sat-icon { animation: none; } }
+
+/* Multi-line typewriter: reveal by sweeping a clip instead of clipping to one line */
+.typewriter-wrap {
+    white-space: normal;
+    border-right: 0;
+    width: auto !important;
+}
+.section-inview .typewriter-wrap {
+    animation: typewriter-sweep 2.4s steps(40, end) both;
+}
+@keyframes typewriter-sweep {
+    from { clip-path: inset(0 100% 0 0); }
+    to   { clip-path: inset(0 0 0 0); }
+}
+
+/* Static SEO intro inside #root (index.html); React replaces it on mount. */
+.seo-intro { max-width: 40rem; margin: 20vh auto 0; padding: 0 1.5rem; color: #9ca3af; font-family: 'Inter', sans-serif; }
+.seo-intro h1 { color: #fff; font-family: 'Space Grotesk', sans-serif; font-size: 2rem; margin-bottom: .75rem; }
+.seo-intro nav { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: 1rem; }
+.seo-intro a { color: #60a5fa; text-decoration: none; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Utilities used by the site's pages but missing from the prebuilt tailwind.css */
+.h-32 { height: 8rem; }
+.mr-2 { margin-right: .5rem; }
+.normal-case { text-transform: none; }
+.underline { text-decoration-line: underline; }
+.whitespace-pre-wrap { white-space: pre-wrap; }
+.overflow-auto { overflow: auto; }
+.max-w-5xl { max-width: 64rem; }
+.border-tech-gold\/30 { border-color: rgba(245, 158, 11, .3); }
+.border-tech-gold\/50 { border-color: rgba(245, 158, 11, .5); }
+.hover\:bg-tech-gold\/10:hover { background-color: rgba(245, 158, 11, .1); }
+@media (min-width: 640px) { .sm\:p-5 { padding: 1.25rem; } }

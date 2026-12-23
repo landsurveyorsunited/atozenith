@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>A to Zenith | GLO Retracement</title>
+    <meta name="description" content="Retracing original GLO/PLSS surveys: existent, obliterated and lost corners, the order of evidence, reading original field notes and plats, bearing trees, proportionate measurement as a last resort, and documentation.">
+    <link rel="canonical" href="https://landsurveyors.on.websim.com/guides/glo-retracement.html">
+    <meta name="theme-color" content="#000000">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/tailwind.css">
+    <link rel="stylesheet" href="/guides/guide.css">
+    <script src="https://howard.on.websim.com/walkthrough-bridge.js" defer></script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Boundary Evidence Analysis: Retracing GLO Surveys",
+        "description": "Evaluating evidence when retracing original General Land Office surveys in the Public Land Survey System, from corner classification to proportionate measurement.",
+        "url": "https://landsurveyors.on.websim.com/guides/glo-retracement.html",
+        "inLanguage": "en",
+        "about": ["Public Land Survey System", "General Land Office", "Corner restoration", "Boundary evidence"],
+        "isPartOf": { "@type": "WebSite", "name": "A to Zenith", "url": "https://landsurveyors.on.websim.com/" },
+        "citation": [
+            "https://www.blm.gov/sites/blm.gov/files/Manual_Of_Surveying_Instructions_2009.pdf",
+            "https://www.blm.gov/services/land-records/glo",
+            "https://www.blm.gov/programs/lands-and-realty/cadastral-survey"
+        ]
+    }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <div class="relative h-[40vh] w-full overflow-hidden flex items-end">
+        <div class="absolute inset-0">
+            <img src="/bg_surface.png" alt="" class="w-full h-full object-cover opacity-60" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+        </div>
+        <div class="relative z-10 p-8 max-w-7xl mx-auto w-full mb-8">
+            <div class="guide">
+                <a href="/guides.html" class="guide-back">&larr; Guides</a>
+                <div class="guide-kicker">Legal</div>
+                <h1 class="guide-title">Boundary Evidence Analysis: Retracing GLO Surveys</h1>
+                <p class="guide-lede">Follow the footsteps of the original surveyor. Proportion only when the evidence is truly gone.</p>
+            </div>
+        </div>
+    </div>
+
+    <main class="flex-grow p-6 md:p-12 fade-in max-w-7xl mx-auto w-full pb-32">
+        <article class="guide">
+
+            <h2>When this applies</h2>
+            <p>Any retracement that depends on a corner of the Public Land Survey System: an aliquot-part description, a section line, a quarter corner nobody has seen in decades. The job is not to measure where the corner <em>should</em> be. It is to find where the original surveyor <em>put</em> it, because the original corner, once established and accepted, controls over the record bearings and distances.</p>
+            <p>The federal rulebook is the BLM <a href="https://www.blm.gov/sites/blm.gov/files/Manual_Of_Surveying_Instructions_2009.pdf">Manual of Surveying Instructions (2009)</a>. The chapters you will lean on: Chapter IV (Monumentation, including corner accessories), Chapter V (Principles of Resurveys), Chapter VI (Resurveys and Evidence), Chapter VII (Resurveys and Restoration, including proportionate measurement), and Chapter IX (Special Instructions, Field Notes, and Plats).</p>
+            <div class="callout warn">
+                <span class="callout-title">State law governs private work</span>
+                <p>The Manual binds federal cadastral surveys. On private land, your state's statutes, regulations and case law decide how corners are restored. Many states adopt or follow the Manual's methods, but not all in every respect. Know your state's rules before you rely on any method here.</p>
+            </div>
+
+            <h2>Existent, obliterated, lost</h2>
+            <p>Every corner you search for ends up in one of three bins, and the bin decides the method. Paraphrasing the 2009 Manual:</p>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Status</th><th>What it means</th><th>How it's set</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Existent</strong></td><td>The original position can be identified from the monument, its accessories, physical evidence described in the field notes, or an acceptable supplemental record or testimony.</td><td>Hold it.</td></tr>
+                        <tr><td><strong>Obliterated</strong></td><td>No traces of the monument or accessories remain at the original position, but the position has been perpetuated or can be recovered by substantial evidence: acts or reliable testimony of landowners, competent surveyors, local officials, or acceptable record evidence.</td><td>Hold the proven position. Direct or collateral evidence both count.</td></tr>
+                        <tr><td><strong>Lost</strong></td><td>The position cannot be determined by substantial evidence of any kind, and can be restored only by reference to one or more interdependent corners.</td><td>Proportionate measurement, under the rules of Chapter VII.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>The Manual's own logic is worth memorizing: if substantial evidence of the original position exists, the corner is not lost. A missing stone does not make a corner lost.</p>
+
+            <h2>Order of evidence</h2>
+            <p>As general practice, weigh evidence roughly in this order, from strongest to weakest. Real cases are judged on their facts; this is a starting point, not a formula.</p>
+            <ol>
+                <li><strong>The original monument in its undisturbed position</strong>, matching the marks and description in the notes.</li>
+                <li><strong>Original accessories</strong>: bearing trees, bearing objects, pits, mounds, memorials. Two good accessories can fix a point as well as the stone did.</li>
+                <li><strong>Other original calls</strong>: line trees, distances to streams and ridges measured along the line, the &ldquo;enter field&rdquo; and &ldquo;leave timber&rdquo; calls. These locate the line even where the corner is gone.</li>
+                <li><strong>Perpetuations and later surveys</strong> that recovered the original evidence and tied it, such as county corner records, earlier BLM resurveys, recorded surveys by other surveyors.</li>
+                <li><strong>Collateral evidence and testimony</strong>: old fences and roads that started at the corner, long-standing occupation, statements from people who saw the original marks. Weigh the source, not just the claim.</li>
+                <li><strong>Proportionate measurement</strong>, only after the above is exhausted.</li>
+            </ol>
+
+            <h2>Steps</h2>
+            <ol>
+                <li><strong>Pull the original record.</strong> Get the plat and the field notes for the original survey and every later resurvey from the BLM's <a href="https://www.blm.gov/services/land-records/glo">GLO Records</a> service. Get both: the plat is a summary; the notes are the evidence.</li>
+                <li><strong>Read the instructions in force.</strong> A survey is judged by the manual and special instructions in effect when it was run, not by today's. Monument types, accessory requirements and marking conventions changed over time.</li>
+                <li><strong>Pull local records.</strong> County surveyor corner files, recorded surveys, highway right-of-way maps, prior restorations. Someone may have tied the stone before the road grader took it.</li>
+                <li><strong>Retrace, don't stake.</strong> Start from corners you can prove. Run the original line and look for every call along it: line trees, crossings, topography. The fit of those calls tells you how the original crew actually measured.</li>
+                <li><strong>Search properly.</strong> Dig at the computed spot and around it. Look for stone, charcoal, pits, mound remnants, decayed wood posts, stains in the soil. Search for accessories at their recorded bearings and distances.</li>
+                <li><strong>Classify and decide.</strong> Existent, obliterated or lost. Write down why.</li>
+                <li><strong>Restore only if lost.</strong> Apply the proportionate method the Manual (or your state) requires for that kind of corner.</li>
+                <li><strong>Monument and record.</strong> Set a monument per your state's requirements and file the corner record or survey the law requires.</li>
+            </ol>
+
+            <h3>Reading original field notes and plats</h3>
+            <ul>
+                <li>Distances are in chains and links: 1 chain = 66 feet = 100 links; 80 chains to the mile.</li>
+                <li>Bearings were referenced to the meridian as the original surveyor determined it, by solar compass, transit or magnetic needle depending on era and instructions. Note what the notes say about declination and method before comparing to your basis of bearings.</li>
+                <li>Notes run in order along the line. Each call is a distance from the last corner: e.g. at 20.00 chains a tree on line, at 33.50 chains a creek, at 40.00 the quarter corner. Plot every call; they are free evidence.</li>
+                <li>Corner entries describe the monument (material, dimensions, marks) and each accessory. A bearing tree entry gives species, diameter in inches, bearing and distance in links, and the marks scribed on it.</li>
+                <li>Compare the notes to the plat. Disagreements happen; the notes are usually the more detailed record of what was done on the ground.</li>
+                <li>If the calls don't fit the ground anywhere, consider that the original survey may be defective or was never fully run. That is a conversation with the BLM <a href="https://www.blm.gov/programs/lands-and-realty/cadastral-survey">Cadastral Survey</a> office, not something to paper over.</li>
+            </ul>
+
+            <h3>Bearing trees and accessories</h3>
+            <p>A blazed bearing tree heals over. The scribe marks may be buried under decades of growth, and the tree may be a stump or a rotted hole. Look for the healed blaze scar on the side facing the corner. Check your state's rules and get landowner permission before cutting into a tree to expose marks, and photograph everything before and after. Before you compute back to the corner, confirm under the instructions in force where the recorded distance was measured to on the tree (for example, its center or its face), and account for growth.</p>
+
+            <h2>Proportionate measurement: the last resort</h2>
+            <p>Chapter VII covers it. In brief:</p>
+            <ul>
+                <li><strong>Single proportionate measurement</strong> restores a lost corner on a line between two identified corners on that line, distributing the difference between measured and record distance in proportion. The two identified corners control direction. The Manual applies it to, among others, lost standard-parallel corners and lost quarter corners on section lines.</li>
+                <li><strong>Double proportionate measurement</strong> uses four identified corners, two on each of the intersecting meridional and latitudinal lines. Record directions are disregarded except where supplemental record, physical evidence or testimony supports them. The Manual applies it generally to lost corners common to four townships and lost interior corners common to four sections.</li>
+                <li>There are exceptions and special cases (corners on standard parallels, township boundaries, meanders, irregular lines, and others). Read the specific section for the corner you're restoring.</li>
+            </ul>
+            <p>Proportioning a corner that was merely obliterated moves the boundary away from where the original survey put it. That is the most common way a retracement goes wrong.</p>
+
+            <h2>Field checklist</h2>
+            <ul class="checklist">
+                <li>Original plat and field notes, plus every later resurvey, in hand</li>
+                <li>Instructions in force for the original survey identified</li>
+                <li>County corner records and recorded surveys searched</li>
+                <li>Calls along the line plotted and retraced</li>
+                <li>Search area dug and documented, including negative results</li>
+                <li>Accessories searched at recorded bearings and distances</li>
+                <li>Photos of each find in place, with scale and ties</li>
+                <li>Witness or landowner statements written, dated and signed where possible</li>
+                <li>Classification and reasoning written before setting anything</li>
+            </ul>
+
+            <h2>Common mistakes</h2>
+            <ul>
+                <li>Proportioning without a real search, or calling a corner lost because the stone is missing.</li>
+                <li>Using only the plat and skipping the field notes.</li>
+                <li>Holding a modern monument because it's convenient, without tracing it back to original evidence.</li>
+                <li>Applying today's manual to a survey run under older instructions.</li>
+                <li>Mixing basis of bearings with the original survey's without documenting the rotation.</li>
+                <li>Ignoring long-standing fences and occupation that may be the best remaining evidence of an obliterated corner.</li>
+                <li>Not recording what you looked for and didn't find. Negative evidence matters to the next surveyor.</li>
+            </ul>
+
+            <h2>How to check your result</h2>
+            <ul>
+                <li>Measured distances and bearings between your held corners should match the record reasonably for the era and terrain. Large unexplained misfits mean something in your control is wrong.</li>
+                <li>A restored corner should fit the other calls along the line: creek crossings, line trees, the next found corner.</li>
+                <li>Your corner should agree with prior surveys that held original evidence. Where it doesn't, you should be able to explain why in writing.</li>
+                <li>Have another surveyor read your evidence and reasoning before you set. If you can't explain it clearly, it isn't ready.</li>
+            </ul>
+
+            <h2>Documenting evidence</h2>
+            <p>Your record should let a stranger repeat your reasoning in fifty years. Describe what you found and its condition, what you searched for and didn't find, each accessory with measured bearing and distance, the classification you assigned, and the method you used. Include photos, ties to permanent features, and coordinates with their datum. File corner records and surveys as your state requires.</p>
+
+            <h2>When to call the county surveyor or an attorney</h2>
+            <ul>
+                <li><strong>County surveyor</strong> (or the state's equivalent office): before you set anything at a PLSS corner. They may hold corner files, prior restorations and local knowledge, and may have already accepted a position you need to respect or address.</li>
+                <li><strong>BLM Cadastral Survey</strong>: when federal land or a federal interest adjoins, or when you suspect the original survey is defective.</li>
+                <li><strong>Attorney</strong>: when evidence conflicts with occupation, when unwritten rights (acquiescence, adverse possession, agreed boundaries) may be in play, when senior and junior rights collide, or when your conclusions are likely to be contested. Your job is to report the evidence and where the original lines are; the legal effect of occupation is for the parties and the courts.</li>
+            </ul>
+
+            <div class="guide-sources">
+                <h3>Sources</h3>
+                <ul>
+                    <li><a href="https://www.blm.gov/sites/blm.gov/files/Manual_Of_Surveying_Instructions_2009.pdf">BLM Manual of Surveying Instructions, 2009 (PDF)</a>, Chapters IV, V, VI, VII and IX</li>
+                    <li><a href="https://www.blm.gov/services/land-records/glo">BLM General Land Office Records</a></li>
+                    <li><a href="https://www.blm.gov/programs/lands-and-realty/cadastral-survey">BLM Cadastral Survey</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <!-- Bottom Nav -->
+    <div class="fixed bottom-0 left-0 w-full z-50 bg-black/90 backdrop-blur-lg border-t border-gray-800">
+        <!-- Sub Nav -->
+        <div class="flex justify-center gap-4 md:gap-8 py-2 border-b border-gray-800/50 bg-gray-900/50 overflow-x-auto">
+            <a href="/onboarding.html" class="font-mono text-[10px] uppercase tracking-wider text-gray-400 hover:text-white whitespace-nowrap px-2">Onboarding</a>
+            <a href="/guides.html" class="font-mono text-[10px] uppercase tracking-wider text-white whitespace-nowrap px-2">Guides</a>
+            <a href="/courses.html" class="font-mono text-[10px] uppercase tracking-wider text-gray-400 hover:text-white whitespace-nowrap px-2">Courses</a>
+        </div>
+        <!-- Main Nav -->
+        <div class="flex items-center justify-center gap-6 md:gap-12 py-4">
+            <a href="/" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">A to Zenith</a>
+            <a href="/community.html" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">Community</a>
+            <a href="/education.html" class="font-mono text-xs uppercase tracking-widest text-tech-blue">Education</a>
+            <a href="/surveyors.html" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">Surveyors</a>
+        </div>
+    </div>
+    <script type="module" src="/js/corner-button.js"></script>
+    <script type="module" src="/js/traffic-beacon.js"></script>
+</body>
+</html>

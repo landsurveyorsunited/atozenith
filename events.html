@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>A to Zenith | Events</title>
+    <meta name="description" content="Upcoming land surveying conferences, chapter meetings and webinars, listed by the community.">
+    <link rel="canonical" href="https://landsurveyors.on.websim.com/events.html">
+    <meta name="theme-color" content="#000000">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/tailwind.css">
+    <script src="https://howard.on.websim.com/walkthrough-bridge.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <div class="relative h-[40vh] w-full overflow-hidden flex items-end">
+        <div class="absolute inset-0">
+            <img src="bg_zenith.png" class="w-full h-full object-cover opacity-60" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+        </div>
+        <div class="relative z-10 p-8 max-w-7xl mx-auto w-full mb-8">
+             <h1 class="text-3xl md:text-5xl font-mono font-bold text-white mb-2">Industry <span class="text-tech-blue">Events</span></h1>
+             <p class="text-gray-300 font-mono text-sm max-w-xl">Conferences, webinars, and chapter meetings.</p>
+        </div>
+    </div>
+
+    <main class="flex-grow p-6 md:p-12 fade-in max-w-7xl mx-auto w-full pb-32">
+        <div data-listing="event" data-empty="No upcoming events listed. Know of a conference, chapter meeting or webinar? Add it below." class="space-y-6">
+            <p class="text-gray-500 font-mono text-sm">Loading…</p>
+        </div>
+        <details class="mt-12 border border-gray-800 rounded-lg p-6 bg-gray-900/30">
+            <summary class="cursor-pointer font-mono uppercase text-sm text-tech-blue">Add an event</summary>
+            <div class="mt-6 max-w-xl"><form data-submit="event" class="space-y-4 relative">
+                <div><label class="block font-mono text-xs uppercase text-tech-blue mb-2" for="f-title">Event name</label><input id="f-title" name="title" type="text" class="w-full bg-gray-900 border border-gray-800 p-3 rounded text-white focus:border-tech-blue outline-none" placeholder="" required></div><div><label class="block font-mono text-xs uppercase text-tech-blue mb-2" for="f-starts">Start date</label><input id="f-starts" name="starts" type="date" class="w-full bg-gray-900 border border-gray-800 p-3 rounded text-white focus:border-tech-blue outline-none" placeholder="" required></div><div><label class="block font-mono text-xs uppercase text-tech-blue mb-2" for="f-ends">End date <span class="text-gray-500 normal-case">(optional)</span></label><input id="f-ends" name="ends" type="date" class="w-full bg-gray-900 border border-gray-800 p-3 rounded text-white focus:border-tech-blue outline-none" placeholder=""></div><div><label class="block font-mono text-xs uppercase text-tech-blue mb-2" for="f-location">Location</label><input id="f-location" name="location" type="text" class="w-full bg-gray-900 border border-gray-800 p-3 rounded text-white focus:border-tech-blue outline-none" placeholder="City, ST or Online" required></div><div><label class="block font-mono text-xs uppercase text-tech-blue mb-2" for="f-format">Format <span class="text-gray-500 normal-case">(optional)</span></label><select id="f-format" name="format" class="w-full bg-gray-900 border border-gray-800 p-3 rounded text-white focus:border-tech-blue outline-none"><option>In person</option><option>Online</option><option>Hybrid</option></select></div><div><label class="block font-mono text-xs uppercase text-tech-blue mb-2" for="f-description">Short description <span class="text-gray-500 normal-case">(optional)</span></label><textarea id="f-description" name="description" class="w-full bg-gray-900 border border-gray-800 p-3 rounded text-white focus:border-tech-blue outline-none h-32" placeholder=""></textarea></div><div><label class="block font-mono text-xs uppercase text-tech-blue mb-2" for="f-url">Official event page</label><input id="f-url" name="url" type="url" class="w-full bg-gray-900 border border-gray-800 p-3 rounded text-white focus:border-tech-blue outline-none" placeholder="https://" required></div><div><label class="block font-mono text-xs uppercase text-tech-blue mb-2" for="f-email">Your email (not shown)</label><input id="f-email" name="email" type="email" class="w-full bg-gray-900 border border-gray-800 p-3 rounded text-white focus:border-tech-blue outline-none" placeholder="" required></div>
+                <p class="text-xs text-gray-500 font-mono">Events are reviewed before they appear and drop off once they end.</p>
+                <div class="flex items-center gap-4 flex-wrap"><button type="submit" class="bg-tech-blue text-black font-bold font-mono uppercase text-sm py-3 px-6 rounded hover:bg-white transition-colors">Submit event</button><span data-status role="status"></span></div>
+            </form></div>
+        </details>
+    </main>
+
+    <!-- Bottom Nav -->
+    <div class="fixed bottom-0 left-0 w-full z-50 bg-black/90 backdrop-blur-lg border-t border-gray-800">
+        <!-- Sub Nav -->
+        <div class="flex justify-center gap-4 md:gap-8 py-2 border-b border-gray-800/50 bg-gray-900/50 overflow-x-auto">
+            <a href="/directory.html" class="font-mono text-[10px] uppercase tracking-wider text-gray-400 hover:text-white whitespace-nowrap px-2">Directory</a>
+            <a href="/jobs.html" class="font-mono text-[10px] uppercase tracking-wider text-gray-400 hover:text-white whitespace-nowrap px-2">Jobs</a>
+            <a href="/events.html" class="font-mono text-[10px] uppercase tracking-wider text-white whitespace-nowrap px-2">Events</a>
+        </div>
+        <!-- Main Nav -->
+        <div class="flex items-center justify-center gap-6 md:gap-12 py-4">
+            <a href="/" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">A to Zenith</a>
+            <a href="/community.html" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">Community</a>
+            <a href="/education.html" class="font-mono text-xs uppercase tracking-widest text-gray-500 hover:text-tech-blue transition-colors">Education</a>
+            <a href="/surveyors.html" class="font-mono text-xs uppercase tracking-widest text-tech-blue">Surveyors</a>
+        </div>
+    </div>
+    <script type="module" src="/js/forms.js"></script>
+    <script type="module" src="/js/corner-button.js"></script>
+    <script type="module" src="/js/traffic-beacon.js"></script>
+</body>
+</html>
